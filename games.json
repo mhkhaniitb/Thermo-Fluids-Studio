@@ -11,6 +11,18 @@
     "scorm": ""
   },
   {
+  "id": "TD-CW1",
+  "title": "Applied Thermodynamics — Crossword 1",
+  "domain": "thermodynamics",
+  "category": "concepts",
+  "order": 10,
+  "version": "0.1",
+  "status": "in-development",
+  "description": "Formative crossword: 12 randomly selected clues from the original 25-entry thermodynamic terminology bank.",
+  "file": "thermodynamics/concepts/crosswords/Introductory_1.html",
+  "scorm": ""
+  },
+  {
   "id": "HT-G01.1",
   "title": "Thermal Detective: Identify the Mechanism",
   "domain": "heat-transfer",
