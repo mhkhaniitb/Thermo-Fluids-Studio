@@ -1,0 +1,12 @@
+const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('assert');
+const root=path.resolve(__dirname,'..'),ctx=vm.createContext({});
+for(const f of ['catalogue','notes'])vm.runInContext(fs.readFileSync(path.join(root,'shared',f+'.js'),'utf8'),ctx);
+ctx.games=JSON.parse(fs.readFileSync(path.join(root,'games.json')));ctx.notes=JSON.parse(fs.readFileSync(path.join(root,'notes.json')));
+const run=s=>vm.runInContext(s,ctx);run('validateRegistry(games);validateNotes(notes,games)');
+for(const n of ctx.notes)if(n.status==='available')assert(fs.existsSync(path.join(root,n.file)),n.file);
+assert.throws(()=>run('validateNotes([...notes,notes[0]],games)'));
+assert.throws(()=>run('validateNotes([{...notes[0],file:"heat-transfer/notes/../bad.html"}],games)'));
+assert.throws(()=>run('validateNotes([{...notes[0],file:""}],games)'));
+assert.throws(()=>run('validateNotes([{...notes[0],relatedGames:["MISSING"]}],games)'));
+assert.throws(()=>run('validateNotes([{...notes[0],relatedLabs:["HT-G01"]}],games)'));
+console.log('Note registry, published paths, duplicate IDs, traversal and related links passed.');

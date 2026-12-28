@@ -1,0 +1,19 @@
+[
+  {
+    "id": "HT-N02.03",
+    "course": "ME F220",
+    "domain": "heat-transfer",
+    "module": 2,
+    "moduleTitle": "Heat Conduction",
+    "order": 30,
+    "title": "Critical Radius of Insulation",
+    "description": "Explore radial conduction, predict heat loss, design insulation and investigate with editable Python.",
+    "version": "0.1",
+    "status": "available",
+    "file": "heat-transfer/notes/module-02/critical-radius.html",
+    "relatedGames": [
+      "HT-G01"
+    ],
+    "relatedLabs": []
+  }
+]
