@@ -30,6 +30,22 @@
   "relatedGames": [],
   "relatedLabs": []
  },
+  
+{
+  "id": "HT-N01.03",
+  "course": "Heat Transfer",
+  "domain": "heat-transfer",
+  "module": 1,
+  "moduleTitle": "Introduction to Heat Transfer",
+  "order": 30,
+  "title": "Fundamental Heat Transfer Laws",
+  "description": "Explore Fourier's law, Newton's law of cooling and Stefan–Boltzmann radiation through interactive models, heat-rejection design and editable Python.",
+  "version": "0.1",
+  "status": "available",
+  "file": "heat-transfer/notes/module-01/L03_fundamental-heat-transfer-laws.html",
+  "relatedGames": [],
+  "relatedLabs": []
+},
   {
     "id": "HT-N02.03",
     "course": "Heat Transfer",
