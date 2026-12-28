@@ -2,7 +2,7 @@
 [
   {
     "id": "HT-N01.01",
-    "course": "ME F220",
+    "course": "Heat Transfer",
     "domain": "heat-transfer",
     "module": 1,
     "moduleTitle": "Introduction to Heat Transfer",
@@ -17,7 +17,7 @@
   },
   {
   "id": "HT-N01.02",
-  "course": "ME F220",
+  "course": "Heat Transfer",
   "domain": "heat-transfer",
   "module": 1,
   "moduleTitle": "Introduction to Heat Transfer",
@@ -32,7 +32,7 @@
  },
   {
     "id": "HT-N02.03",
-    "course": "ME F220",
+    "course": "Heat Transfer",
     "domain": "heat-transfer",
     "module": 2,
     "moduleTitle": "Heat Conduction",
