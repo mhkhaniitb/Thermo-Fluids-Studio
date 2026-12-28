@@ -1,0 +1,349 @@
+<!DOCTYPE html><html lang="en" data-theme="default"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fundamental Heat Transfer Laws</title><style>
+:root{color-scheme:light;--ink:#172e38;--muted:#526972;--teal:#087e8b;--line:#d9e5e5;--paper:#f3f7f6;--orange:#b45d19}*{box-sizing:border-box}body{margin:0;background:var(--paper);font:16px/1.65 system-ui,sans-serif;color:var(--ink)}header{background:#123943;color:white;padding:22px max(5vw,20px)}header small{color:#b9e0dd;font-weight:600;letter-spacing:.07em}header h1{margin:6px 0;font-size:clamp(27px,4vw,42px);line-height:1.18}header p{margin:5px 0;color:#e0efed}main{max-width:1120px;margin:0 auto;padding:24px}nav{display:flex;flex-wrap:wrap;gap:18px;margin:0 0 20px}a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:3px}section{background:white;border:1px solid var(--line);border-radius:12px;padding:clamp(16px,3vw,30px);margin-bottom:20px}h2{margin:0 0 12px;font-size:24px;line-height:1.3}h3{font-size:17px;margin:16px 0 6px}p{margin:8px 0 14px}.cols{display:grid;grid-template-columns:1fr 1.1fr;gap:24px;align-items:start}.eq{background:#f2f8f7;border-left:3px solid var(--teal);padding:11px 16px;font-family:Georgia,serif;font-size:19px;overflow:auto}.muted{color:var(--muted);font-size:14px}.controls label{display:flex;align-items:center;justify-content:space-between;font-weight:600;margin-top:14px;gap:10px}input[type=range]{width:100%;accent-color:var(--teal)}output{font-variant-numeric:tabular-nums}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}.stat{background:#f2f8f7;border-radius:8px;padding:12px}.stat small{display:block;color:var(--muted);font-size:13px}.stat strong{display:block;font-size:20px;line-height:1.4}button,.button{display:inline-block;background:var(--teal);border:0;border-radius:7px;color:white;font:inherit;font-weight:600;padding:10px 16px;cursor:pointer;text-decoration:none}button.secondary{background:white;color:var(--teal);border:1px solid var(--teal)}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #f0a445;outline-offset:3px}svg{display:block;width:100%;height:auto}#feedback{min-height:48px;background:#eef6f5;padding:12px;border-radius:8px;margin-top:12px}.challenge{border-top:3px solid var(--orange)}footer{padding:0 24px 24px;text-align:center;color:var(--muted);font-size:13px}details{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}summary{cursor:pointer;font-weight:600}code{background:#eef3f3;padding:2px 5px;border-radius:3px}@media(max-width:720px){.cols{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}main{padding:14px}}
+.py-cell{border:1px solid var(--line);border-radius:10px;padding:18px;margin:18px 0;background:#fbfdfd}.py-cell h3{margin:0 0 8px;font-size:20px}.editor-label{font-size:13px;font-weight:650;color:var(--muted);display:block;margin-bottom:6px}.py-editor{display:block;width:100%;min-height:320px;resize:vertical;border:1px solid #385560;border-radius:8px;padding:14px;background:#142b34;color:#e6f0ed;font:14px/1.56 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:4;white-space:pre;overflow:auto}.py-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.cell-status{font-size:13px;color:var(--muted);font-weight:600}.py-output{background:#edf4f2;padding:14px;border-radius:7px;white-space:pre-wrap;overflow-wrap:anywhere;color:#183e41;font:14px/1.55 ui-monospace,Consolas,monospace;min-height:48px}.py-plots img{display:block;max-width:100%;height:auto;margin:10px auto;border:1px solid var(--line);border-radius:6px}.py-error{color:#ad3724}#runtime-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#eef6f5;padding:12px 16px;border-radius:8px;font-size:14px;font-weight:650}button:disabled{opacity:.45;cursor:not-allowed}.py-cell[data-cell="2"] .py-editor{min-height:415px}@media(max-width:580px){.py-editor{font-size:12px;min-height:300px}.py-cell{padding:12px}#runtime-banner{align-items:flex-start;flex-direction:column}}
+:root{--surface:#fff;--panel:#eef6f5;--plot-secondary:#8a591a;--ink:#172e38}
+html[data-theme="dark"]{color-scheme:dark;--ink:#e7f2ef;--muted:#c1d0d6;--paper:#10252e;--surface:#193640;--panel:#254650;--line:#52727d;--teal:#90e0e6;--orange:#ffd193;--plot-secondary:#ffd193}
+html[data-theme="contrast"]{color-scheme:light;--ink:#000;--muted:#111;--paper:#fff;--surface:#fff;--panel:#fff;--line:#000;--teal:#004b70;--orange:#733900;--plot-secondary:#733900}
+section,.py-cell{background:var(--surface);color:var(--ink)}.eq,.stat,#runtime-banner,.py-output,.quiz-feedback{background:var(--panel);color:var(--ink)}.py-editor{background:#142b34;color:#fff}button{background:#087381;color:white}.secondary{background:var(--surface)!important;color:var(--teal)!important;border:1px solid var(--teal)!important}
+header select{background:#fff;color:#172e38;padding:8px;border-radius:6px;border:1px solid #a8c6c8;font:inherit}.header-row{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.theme-box{display:flex;align-items:center;gap:8px}fieldset{border:1px solid var(--line);border-radius:8px;padding:14px;margin:14px 0}legend{font-weight:650;padding:0 5px}fieldset label{display:flex;gap:10px;padding:8px;align-items:flex-start;cursor:pointer}fieldset input{accent-color:var(--teal);margin-top:6px}.quiz-feedback{padding:10px 12px;margin-top:8px;border-left:4px solid var(--teal);font-size:14px}.quiz-feedback[hidden]{display:none}.quiz-feedback[data-correct="false"]{border-left-style:dashed;border-color:var(--orange)}.quiz-feedback[data-correct="true"]{border-left-style:solid}.skip-link{position:absolute;left:-9999px}.skip-link:focus{left:8px;top:8px;background:#fff;color:#000;padding:8px;z-index:9}
+/* Topic-independent accessibility refinements for this export */
+img{max-width:100%;height:auto}figure{margin:18px 0}figcaption{color:var(--muted);font-size:14px;margin-top:6px}select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #f0a445;outline-offset:3px}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%}th,td{padding:9px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}th{background:var(--panel)}caption{text-align:left;font-weight:600;margin:8px 0}math[display="block"]{margin:3px 0;font-size:1.15em}code{background:var(--panel);color:var(--ink)}.callout{border-left:3px solid var(--orange);background:var(--panel);padding:12px 15px;margin:15px 0;border-radius:4px}.plot-legend{display:flex;flex-wrap:wrap;gap:12px 18px;margin:10px 0;font-size:14px}.legend-key{display:inline-flex;align-items:center;gap:8px}.legend-key span:first-child{display:inline-block;width:30px;border-top:3px solid var(--teal)}.legend-key.dashed span:first-child{border-color:var(--orange);border-top-style:dashed}.legend-key.dotted span:first-child{border-color:var(--ink);border-top-style:dotted}.plot-wrap{border:1px solid var(--line);border-radius:8px;padding:6px}.plot-wrap svg{font-family:system-ui,sans-serif}.challenge-feedback{border-left:4px solid var(--teal);background:var(--panel);padding:14px;margin:12px 0;border-radius:5px}.challenge-feedback[data-pass="false"]{border-left-style:dashed;border-color:var(--orange)}.challenge-feedback[data-pass="true"]{border-left-style:solid}.small-actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.stat{min-width:0;overflow-wrap:anywhere}.controls output{white-space:nowrap;font-size:.94em}.diagram-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}.model-note{font-size:14px;color:var(--muted)}@media(max-width:580px){.stats,.diagram-row{grid-template-columns:1fr}.eq{font-size:17px}.controls label{flex-wrap:wrap}.plot-wrap{overflow:auto}.plot-wrap svg{min-width:0}.table-wrap{max-width:100%}}
+</style></head><body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header><div class="header-row"><small>THERMOFLUIDS LEARNING STUDIO · HEAT TRANSFER</small><div class="theme-box"><label for="lesson-theme">Display theme</label><select id="lesson-theme"><option value="default">Default</option><option value="dark">Dark</option><option value="contrast">High contrast</option></select></div></div><h1>Fundamental Heat Transfer Laws</h1><p>Why can two surfaces at the same temperature transfer heat at different rates? Connect physical mechanisms to predictive equations, and use those equations to make defensible engineering decisions.</p></header>
+<main id="content"><nav aria-label="Lesson navigation"><a href="#outcomes">Outcomes</a><a href="#concept">Concepts</a><a href="#explore">Explore</a><a href="#challenge">Design</a><a href="#python">Python</a><a href="#reflect">Reflection</a><a href="#quiz">Quiz</a><a href="#summary">Synthesis</a></nav>
+<section id="outcomes"><h2>1. Learning outcomes</h2><ul><li>Select the appropriate heat-transfer law by identifying the physical mechanism, driving quantity and required inputs.</li><li>Calculate signed conductive and convective heat fluxes and convert uniform fluxes into heat-transfer rates.</li><li>Explain how the fluid-side wall temperature gradient determines the convection coefficient.</li><li>Calculate blackbody emission using absolute temperature and distinguish emitted power from net radiative exchange.</li><li>Evaluate a surface heat-rejection design using a consistent energy balance and stated constraints.</li></ul><h3>Before you begin</h3><p>Recall that heat transfer is energy transfer caused by a temperature difference. Here <strong>Q</strong> is transferred energy (J), <strong>q</strong> is heat-transfer rate (W), and <strong>q″</strong> denotes a local heat flux (W/m²). For a uniform normal flux, q = A q″.</p><p><strong>Predict:</strong> Two hot plates have the same area and temperature, and their surrounding air is at the same temperature. A fan blows across only one plate. Must their convective heat losses be equal?</p><details><summary>Reveal the prediction feedback</summary><p>No. Flow can change the fluid-side temperature field and therefore the convection coefficient. A temperature difference and an energy balance alone do not establish the transfer rate.</p></details><details><summary>Recall the steady-state energy balance</summary><p>Steady state means no accumulation of energy in the chosen system. Individual heat, work and mass-energy transfers may remain nonzero.</p></details></section>
+<section id="concept"><h2>2. Concept notes</h2><p>Conservation laws tell us how energy rates must balance. Constitutive relationships and transfer coefficients tell us how quickly energy moves under specified conditions. A predictive model generally needs both.</p>
+<h3>Conduction — Fourier’s law</h3><p>In an isotropic material, heat conduction is driven by a <strong>temperature gradient</strong>. Select a positive direction n before assigning a sign to the flux. The scalar thermal conductivity k is a material property (W/(m·K)).</p><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="Signed local heat flux in the n direction equals negative conductivity times the temperature gradient"><msubsup><mi>q</mi><mi mathvariant="normal">n</mi><mo>″</mo></msubsup><mo>=</mo><mfrac><msub><mi>q</mi><mi>n</mi></msub><mi>A</mi></mfrac><mo>=</mo><mrow><mo>−</mo><mi>k</mi><mfrac><mrow><mo>∂</mo><mi>T</mi></mrow><mrow><mo>∂</mo><mi>n</mi></mrow></mfrac></mrow></math></div><p>The ratio q<sub>n</sub>/A represents the local flux when the normal flux is uniform over A. The minus sign is essential: a negative gradient produces a positive flux in the chosen direction; a positive gradient produces a negative flux. Zero gradient gives zero conductive flux in that direction.</p><figure><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgMzQwIj48cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjM0MCIgZmlsbD0id2hpdGUiLz48ZGVmcz48bWFya2VyIGlkPSJhIiBtYXJrZXJXaWR0aD0iOCIgbWFya2VySGVpZ2h0PSI4IiByZWZYPSI3IiByZWZZPSI0IiBvcmllbnQ9ImF1dG8iPjxwYXRoIGQ9Ik0wIDBMOCA0TDAgOFoiIGZpbGw9IiMxRjMwMzgiLz48L21hcmtlcj48bWFya2VyIGlkPSJiIiBtYXJrZXJXaWR0aD0iOCIgbWFya2VySGVpZ2h0PSI4IiByZWZYPSI3IiByZWZZPSI0IiBvcmllbnQ9ImF1dG8iPjxwYXRoIGQ9Ik0wIDBMOCA0TDAgOFoiIGZpbGw9IiNCNDUzMDkiLz48L21hcmtlcj48L2RlZnM+PGcgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjAiIGZpbGw9IiMxRjMwMzgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHRpdGxlPlByZXNjcmliZWQgZGVjcmVhc2luZyB0ZW1wZXJhdHVyZSBwcm9maWxlIGFuZCBwb3NpdGl2ZSBjb25kdWN0aXZlIGZsdXg8L3RpdGxlPjxyZWN0IHg9IjgwIiB5PSI0OCIgd2lkdGg9IjMwMCIgaGVpZ2h0PSIyMTAiIGZpbGw9IiNGMUY1RjkiIHN0cm9rZT0iIzFGMzAzOCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTgwIDQ4VjI1OCIgc3Ryb2tlPSIjQjQ1MzA5IiBzdHJva2Utd2lkdGg9IjUiLz48cGF0aCBkPSJNMzgwIDQ4VjI1OCIgc3Ryb2tlPSIjMDA3MkIyIiBzdHJva2Utd2lkdGg9IjUiLz48dGV4dCB4PSI4MiIgeT0iMzQiPkhvdCBmYWNlLCBU4oKBPC90ZXh0Pjx0ZXh0IHg9IjMxMCIgeT0iMzQiPlTigoIgJmx0OyBU4oKBPC90ZXh0PjxwYXRoIGQ9Ik0xMjAgMTQ1SDMzNSIgc3Ryb2tlPSIjQjQ1MzA5IiBzdHJva2Utd2lkdGg9IjQiIG1hcmtlci1lbmQ9InVybCgjYikiLz48dGV4dCB4PSIxNTMiIHk9IjEzMCI+ceKAs+KCkyAmZ3Q7IDA8L3RleHQ+PHBhdGggZD0iTTgwIDI4NkgzOTkiIHN0cm9rZT0iIzFGMzAzOCIgc3Ryb2tlLXdpZHRoPSIyIiBtYXJrZXItZW5kPSJ1cmwoI2EpIi8+PHRleHQgeD0iNzUiIHk9IjMxNCI+MDwvdGV4dD48dGV4dCB4PSIzNzAiIHk9IjMxNCI+TDwvdGV4dD48dGV4dCB4PSI0MDkiIHk9IjI5MiI+eDwvdGV4dD48cGF0aCBkPSJNNDkwIDI2MFY0OE00OTAgMjYwSDc1NSIgc3Ryb2tlPSIjMUYzMDM4IiBzdHJva2Utd2lkdGg9IjIiIG1hcmtlci1lbmQ9InVybCgjYSkiLz48dGV4dCB4PSI0NjUiIHk9IjM1Ij5UPC90ZXh0Pjx0ZXh0IHg9Ijc1NSIgeT0iMjkwIj54PC90ZXh0PjxwYXRoIGQ9Ik00OTAgODVMNzI1IDIxOCIgc3Ryb2tlPSIjMDA3MkIyIiBzdHJva2Utd2lkdGg9IjQiLz48dGV4dCB4PSI1MDIiIHk9Ijc2Ij5U4oKBPC90ZXh0Pjx0ZXh0IHg9IjcwMCIgeT0iMjA3Ij5U4oKCPC90ZXh0Pjx0ZXh0IHg9IjUyNSIgeT0iMTc1Ij5kVC9keCAmbHQ7IDA8L3RleHQ+PHRleHQgeD0iNTA2IiB5PSIzMTUiIGZvbnQtc2l6ZT0iMTYiPlByZXNjcmliZWQgbGluZWFyIHByb2ZpbGU8L3RleHQ+PC9nPjwvc3ZnPg==" alt="A plane region with hot face T1 on the left and colder face T2 on the right; positive x and heat flux point right. A prescribed linear temperature profile falls with x."><figcaption>Original schematic: a negative temperature gradient produces positive conductive flux along x. The linear profile is specified, not assumed for every conduction problem.</figcaption></figure><p>In three-dimensional Cartesian coordinates the components are:</p><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="Cartesian conductive heat flux components"><msubsup><mi>q</mi><mi mathvariant="normal">x</mi><mo>″</mo></msubsup><mo>=</mo><mo>−</mo><mi>k</mi><mfrac><mrow><mo>∂</mo><mi>T</mi></mrow><mrow><mo>∂</mo><mi>x</mi></mrow></mfrac><mo>,</mo><msubsup><mi>q</mi><mi mathvariant="normal">y</mi><mo>″</mo></msubsup><mo>=</mo><mo>−</mo><mi>k</mi><mfrac><mrow><mo>∂</mo><mi>T</mi></mrow><mrow><mo>∂</mo><mi>y</mi></mrow></mfrac><mo>,</mo><msubsup><mi>q</mi><mi mathvariant="normal">z</mi><mo>″</mo></msubsup><mo>=</mo><mo>−</mo><mi>k</mi><mfrac><mrow><mo>∂</mo><mi>T</mi></mrow><mrow><mo>∂</mo><mi>z</mi></mrow></mfrac></math></div><p>Combining these components gives the vector form for scalar, isotropic conductivity:</p><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="Vector conductive heat flux equals negative k times the temperature gradient"><msup><mi mathvariant="bold">q</mi><mo>″</mo></msup><mo>=</mo><mrow><mo>−</mo><mi>k</mi><mo>∇</mo><mi>T</mi></mrow></math></div><p>Dimension check: [k][∂T/∂n] = (W/(m·K))(K/m) = W/m².</p><h3>Calculation from a prescribed linear profile</h3><p>Let face 1 at x = 0 have temperature T<sub>1</sub>, and face 2 at x = L have temperature T<sub>2</sub>. For a prescribed linear profile and constant k, differentiate and substitute into Fourier’s law:</p><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="Prescribed linear temperature profile and its slope"><mrow><mi>T</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow><mo>=</mo><msub><mi>T</mi><mi>1</mi></msub><mo>+</mo><mfrac><mrow><mrow><msub><mi>T</mi><mi>2</mi></msub><mo>−</mo><msub><mi>T</mi><mi>1</mi></msub></mrow><mi>x</mi></mrow><mi>L</mi></mfrac><mo>,</mo><mfrac><mrow><mi>d</mi><mi>T</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><msub><mi>T</mi><mi>2</mi></msub><mo>−</mo><msub><mi>T</mi><mi>1</mi></msub></mrow><mi>L</mi></mfrac></math></div><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="Signed conductive flux equals conductivity times face temperature difference divided by thickness"><msubsup><mi>q</mi><mi mathvariant="normal">x</mi><mo>″</mo></msubsup><mo>=</mo><mrow><mo>−</mo><mi>k</mi><mfrac><mrow><msub><mi>T</mi><mi>2</mi></msub><mo>−</mo><msub><mi>T</mi><mi>1</mi></msub></mrow><mi>L</mi></mfrac></mrow><mo>=</mo><mrow><mi>k</mi><mfrac><mrow><msub><mi>T</mi><mi>1</mi></msub><mo>−</mo><msub><mi>T</mi><mi>2</mi></msub></mrow><mi>L</mi></mfrac></mrow></math></div><p>Multiply by A for the rate only if the normal flux is uniform. A later conduction analysis establishes the physical conditions that produce a linear profile; this lesson uses one as a supplied model.</p><p>Conductivity depends on material and thermodynamic state. A constant value near the average temperature is a useful approximation when variations are small.</p>
+<div class="table-wrap"><table><caption>Selected representative conductivities at 20 °C (Sukhatme, Table 1.2)</caption><thead><tr><th scope="col">Material</th><th scope="col">k (W/(m·K))</th></tr></thead><tbody><tr><td>Pure copper</td><td>384</td></tr><tr><td>Stainless steel (18% Cr, 8% Ni)</td><td>16</td></tr><tr><td>Wood</td><td>0.17</td></tr><tr><td>Water</td><td>0.60</td></tr><tr><td>Dry air at 1 bar</td><td>0.026</td></tr></tbody></table></div><p class="muted">These are reference values, not universal constants for these materials.</p>
+<h3>Convection — Newton’s law of cooling</h3><p>For external flow over a surface, the wall-to-fluid heat flux is defined in terms of the wall temperature T<sub>w</sub>, free-stream fluid temperature T<sub>f</sub> and the convection coefficient h (W/(m²·K)). Positive flux is outward from the wall to the fluid.</p><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="Convective heat flux equals h times wall temperature minus free-stream fluid temperature"><msubsup><mi>q</mi><mi mathvariant="normal">conv</mi><mo>″</mo></msubsup><mo>=</mo><mrow><mi>h</mi><mrow><mo>(</mo><mrow><msub><mi>T</mi><mi>w</mi></msub><mo>−</mo><msub><mi>T</mi><mi>f</mi></msub></mrow><mo>)</mo></mrow></mrow></math></div><p>When h and the temperature difference are uniform, q<sub>conv</sub> = hA(T<sub>w</sub> − T<sub>f</sub>). If the fluid is hotter than the wall, the signed flux is negative: heat enters the wall. The reference temperature for internal flow is treated separately in internal convection.</p><figure><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgMzQwIj48cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjM0MCIgZmlsbD0id2hpdGUiLz48ZGVmcz48bWFya2VyIGlkPSJhIiBtYXJrZXJXaWR0aD0iOCIgbWFya2VySGVpZ2h0PSI4IiByZWZYPSI3IiByZWZZPSI0IiBvcmllbnQ9ImF1dG8iPjxwYXRoIGQ9Ik0wIDBMOCA0TDAgOFoiIGZpbGw9IiMxRjMwMzgiLz48L21hcmtlcj48bWFya2VyIGlkPSJiIiBtYXJrZXJXaWR0aD0iOCIgbWFya2VySGVpZ2h0PSI4IiByZWZYPSI3IiByZWZZPSI0IiBvcmllbnQ9ImF1dG8iPjxwYXRoIGQ9Ik0wIDBMOCA0TDAgOFoiIGZpbGw9IiNCNDUzMDkiLz48L21hcmtlcj48L2RlZnM+PGcgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjAiIGZpbGw9IiMxRjMwMzgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHRpdGxlPkV4dGVybmFsIGZsb3cgYXQgYSBob3Qgc3RhdGlvbmFyeSB3YWxsIHdpdGggdmVsb2NpdHkgYW5kIHRlbXBlcmF0dXJlIHByb2ZpbGVzPC90aXRsZT48cmVjdCB4PSI0NSIgeT0iMjU0IiB3aWR0aD0iNzEwIiBoZWlnaHQ9IjQ1IiBmaWxsPSIjRTJFOEYwIiBzdHJva2U9IiMxRjMwMzgiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjMwMCIgeT0iMjg0Ij5TdGF0aW9uYXJ5IGhvdCB3YWxsLCBUX3c8L3RleHQ+PHBhdGggZD0iTTkwIDI1MVY1NCIgc3Ryb2tlPSIjMUYzMDM4IiBzdHJva2Utd2lkdGg9IjIiIG1hcmtlci1lbmQ9InVybCgjYSkiLz48dGV4dCB4PSI2MCIgeT0iNDYiPm48L3RleHQ+PHBhdGggZD0iTTE1MCAyMzlWMTcxIiBzdHJva2U9IiNCNDUzMDkiIHN0cm9rZS13aWR0aD0iMyIgbWFya2VyLWVuZD0idXJsKCNiKSIvPjx0ZXh0IHg9IjExMiIgeT0iMTU2Ij5x4oCzICZndDsgMDwvdGV4dD48cGF0aCBkPSJNMjAwIDI1MFY1NU0yMDAgMjUwSDM5MCIgc3Ryb2tlPSIjNjQ3NDhCIiBzdHJva2Utd2lkdGg9IjEuNSIvPjxwYXRoIGQ9Ik0yMDAgMjUwQzIzNSAxODUgMzE1IDExMCAzNjUgNjUiIHN0cm9rZT0iIzAwNzJCMiIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIi8+PHBhdGggZD0iTTIwMCAyMTVIMjE4TTIwMCAxNzBIMjQ3TTIwMCAxMjVIMzA2TTIwMCA4MEgzNTEiIHN0cm9rZT0iIzAwNzJCMiIgc3Ryb2tlLXdpZHRoPSIyIiBtYXJrZXItZW5kPSJ1cmwoI2EpIi8+PHRleHQgeD0iMjAwIiB5PSIzNSI+VmVsb2NpdHkgcHJvZmlsZTwvdGV4dD48dGV4dCB4PSIyMDkiIHk9IjI0MiIgZm9udC1zaXplPSIxNiI+dSA9IDA8L3RleHQ+PHRleHQgeD0iMzUwIiB5PSI2MCIgZm9udC1zaXplPSIxNiI+Vl9mPC90ZXh0PjxwYXRoIGQ9Ik00NjUgMjUwVjU1TTQ2NSAyNTBINzMwIiBzdHJva2U9IiM2NDc0OEIiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHBhdGggZD0iTTY5NSAyNTBDNTkwIDIyMyA1MTAgMTU1IDQ5MCA2NSIgc3Ryb2tlPSIjQjQ1MzA5IiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiLz48cGF0aCBkPSJNNjk1IDI1MEw1NjUgMjE3IiBzdHJva2U9IiMxRjMwMzgiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWRhc2hhcnJheT0iNiA0Ii8+PHRleHQgeD0iNDgwIiB5PSIzNSI+VGVtcGVyYXR1cmUgcHJvZmlsZTwvdGV4dD48dGV4dCB4PSI0ODAiIHk9IjYwIiBmb250LXNpemU9IjE2Ij5UX2Y8L3RleHQ+PHRleHQgeD0iNzAwIiB5PSIyNDIiIGZvbnQtc2l6ZT0iMTYiPlRfdzwvdGV4dD48dGV4dCB4PSI3MzUiIHk9IjI3MCIgZm9udC1zaXplPSIxNiI+VDwvdGV4dD48dGV4dCB4PSI0NSIgeT0iMzI2IiBmb250LXNpemU9IjE2Ij5RdWFsaXRhdGl2ZSBwcm9maWxlczsgbiBwb2ludHMgaW50byBmbHVpZDsgd2FsbCB0ZW1wZXJhdHVyZSBleGNlZWRzIGZyZWUtc3RyZWFtIHRlbXBlcmF0dXJlLjwvdGV4dD48L2c+PC9zdmc+" alt="Qualitative external-flow velocity and temperature profiles. The velocity is zero at the stationary wall, increases into the fluid, and approaches Vf. The fluid temperature falls from Tw at the hot wall to Tf farther away. The wall-normal temperature gradient is shown."><figcaption>Original schematic: no slip at a stationary impermeable wall; the temperature gradient at the fluid side controls interfacial heat flux. Profiles are qualitative.</figcaption></figure><p>At a stationary impermeable wall, the fluid is at rest under the no-slip condition. With ideal thermal contact, its interfacial temperature equals the wall temperature. Take n positive from wall into fluid. The actual heat transfer at the interface is by conduction in the adjacent fluid:</p><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="Fluid-side conductive flux at the wall equals the convective flux"><msubsup><mi>q</mi><mi mathvariant="normal">conv</mi><mo>″</mo></msubsup><mo>=</mo><mrow><mo>−</mo><msub><mi>k</mi><mi>f</mi></msub><msub><mrow><mo>(</mo><mfrac><mrow><mo>∂</mo><mi>T</mi></mrow><mrow><mo>∂</mo><mi>n</mi></mrow></mfrac><mo>)</mo></mrow><mi>wf</mi></msub></mrow></math></div><p>Here k<sub>f</sub> is the fluid thermal conductivity and (∂T/∂n)<sub>wf</sub> is the fluid-side temperature gradient evaluated at the wall. Equate this flux to the convection expression:</p><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="Equality of convection and fluid-side conduction at the interface"><mrow><mi>h</mi><mrow><mo>(</mo><mrow><msub><mi>T</mi><mi>w</mi></msub><mo>−</mo><msub><mi>T</mi><mi>f</mi></msub></mrow><mo>)</mo></mrow></mrow><mo>=</mo><mrow><mo>−</mo><msub><mi>k</mi><mi>f</mi></msub><msub><mrow><mo>(</mo><mfrac><mrow><mo>∂</mo><mi>T</mi></mrow><mrow><mo>∂</mo><mi>n</mi></mrow></mfrac><mo>)</mo></mrow><mi>wf</mi></msub></mrow></math></div><p>For a nonzero wall-to-fluid temperature difference, divide through to obtain the coefficient definition:</p><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="Convection coefficient equals negative fluid conductivity times wall gradient divided by wall-to-fluid temperature difference"><mi>h</mi><mo>=</mo><mfrac><mrow><mo>−</mo><msub><mi>k</mi><mi>f</mi></msub><msub><mrow><mo>(</mo><mfrac><mrow><mo>∂</mo><mi>T</mi></mrow><mrow><mo>∂</mo><mi>n</mi></mrow></mfrac><mo>)</mo></mrow><mi>wf</mi></msub></mrow><mrow><msub><mi>T</mi><mi>w</mi></msub><mo>−</mo><msub><mi>T</mi><mi>f</mi></msub></mrow></mfrac></math></div><p>Dimension check: (W/m²)/K = W/(m²·K). At a hot wall, both the negative of the wall gradient and the temperature difference are positive. At fixed k<sub>f</sub> and temperature difference, a steeper gradient means a larger h. The ratio cannot be evaluated by dividing zero by zero when T<sub>w</sub> = T<sub>f</sub>.</p><p><strong>h is not a material property.</strong> Fluid properties, motion, geometry and phase change determine it. Its value usually comes from an appropriate model, correlation or measurement. In this lesson it is prescribed.</p>
+<div class="table-wrap"><table><caption>Indicative ranges of h (Sukhatme, Table 1.3)</caption><thead><tr><th scope="col">Flow or process</th><th scope="col">h (W/(m²·K))</th></tr></thead><tbody><tr><td>Natural convection, gases</td><td>5–25</td></tr><tr><td>Natural convection, liquids</td><td>50–300</td></tr><tr><td>Forced convection, gases</td><td>15–250</td></tr><tr><td>Forced convection, liquids</td><td>100–5,000</td></tr><tr><td>Boiling or condensation</td><td>2,000–50,000</td></tr></tbody></table></div><p class="muted">Use these only to understand orders of magnitude; they are not design correlations.</p>
+<h3>Radiation — Stefan–Boltzmann law</h3><p>A blackbody is an ideal surface that absorbs all radiation incident upon it. Its total thermal radiation emission per unit area, E<sub>b</sub>, is:</p><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="Blackbody emitted heat flux is Stefan Boltzmann constant times absolute surface temperature to the fourth power"><msub><mi>E</mi><mi>b</mi></msub><mo>=</mo><mfrac><msub><mi>q</mi><mi>emit</mi></msub><mi>A</mi></mfrac><mo>=</mo><mrow><mi>σ</mi><msup><mi>T</mi><mn>4</mn></msup></mrow></math></div><p>Use absolute surface temperature T in kelvin. The Stefan–Boltzmann constant is σ = 5.67 × 10⁻⁸ W/(m²·K⁴). For a uniform black surface, q<sub>emit</sub> = AE<sub>b</sub>. Unlike k or h, σ is a universal constant.</p><p>Divide the emission laws for two blackbody temperatures:</p><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="Ratio of blackbody emitted fluxes equals ratio of absolute temperatures raised to the fourth power"><mfrac><msub><mi>E</mi><mi>b,2</mi></msub><msub><mi>E</mi><mi>b,1</mi></msub></mfrac><mo>=</mo><mfrac><mrow><mi>σ</mi><msup><msub><mi>T</mi><mi>2</mi></msub><mn>4</mn></msup></mrow><mrow><mi>σ</mi><msup><msub><mi>T</mi><mi>1</mi></msub><mn>4</mn></msup></mrow></mfrac><mo>=</mo><msup><mrow><mo>(</mo><mfrac><msub><mi>T</mi><mi>2</mi></msub><msub><mi>T</mi><mi>1</mi></msub></mfrac><mo>)</mo></mrow><mn>4</mn></msup></math></div><p>Doubling absolute temperature increases blackbody emission by a factor of 16. Doubling temperature measured in Celsius does not have this implication.</p><div class="callout"><strong>Emission is not net radiative heat loss.</strong> A surface emits and may also receive radiation. At radiative thermal equilibrium, emission is balanced by absorbed irradiation even though emission is nonzero. The air temperature alone does not determine incoming radiation. Detailed radiation exchange models and real-surface properties are separate topics.</div>
+<figure><svg viewBox="0 0 640 240" role="img" aria-labelledby="rad-title rad-desc"><title id="rad-title">Radiative energy exchanges at a black surface</title><desc id="rad-desc">A solid arrow points away from a black surface and is labelled emitted flux. A dashed arrow points toward the surface and is labelled absorbed irradiation. The net outward flux is emission minus absorption.</desc><defs><marker id="rad-arr-out" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7z" fill="#B45309"/></marker><marker id="rad-arr-in" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7z" fill="#0072B2"/></marker></defs><rect width="640" height="240" rx="8" fill="#fff"/><rect x="60" y="164" width="520" height="36" fill="#1F3038"/><text x="320" y="187" fill="white" text-anchor="middle" font-size="18">Black surface at T</text><path d="M180 150V52" stroke="#B45309" stroke-width="4" marker-end="url(#rad-arr-out)"/><path d="M450 52V150" stroke="#0072B2" stroke-width="4" stroke-dasharray="8 6" marker-end="url(#rad-arr-in)"/><text x="180" y="26" fill="#1F3038" text-anchor="middle" font-size="17">Emitted flux</text><text x="180" y="42" fill="#1F3038" text-anchor="middle" font-size="15">Eᵦ = σT⁴</text><text x="450" y="26" fill="#1F3038" text-anchor="middle" font-size="17">Absorbed irradiation</text><text x="450" y="42" fill="#1F3038" text-anchor="middle" font-size="15">Gₐᵦₛ (given)</text><text x="320" y="226" fill="#1F3038" text-anchor="middle" font-size="17">Net outward flux = emission − absorption</text></svg><figcaption>Separate outgoing emission and incoming absorbed irradiation when writing an energy balance. Original schematic.</figcaption></figure>
+<h3>Worked example — three separate thermal models</h3><p>All examples use a uniform area of 0.10 m². The inputs are illustrative. These are independent models, not three rates to add for one system.</p><div class="table-wrap"><table><caption>Calculate flux and rate</caption><thead><tr><th scope="col">Model and given conditions</th><th scope="col">Calculation and interpretation</th></tr></thead><tbody><tr><td><strong>A — Conduction</strong><br>k = 0.20 W/(m·K); T<sub>1</sub> = 350 K; T<sub>2</sub> = 300 K; linear profile across L = 0.020 m</td><td>Gradient = (300 − 350)/0.020 = −2,500 K/m.<br>q″<sub>x</sub> = −0.20(−2,500) = +500 W/m².<br>q<sub>x</sub> = 0.10(500) = <strong>+50 W</strong>, in positive x.</td></tr><tr><td><strong>B — Convection</strong><br>T<sub>w</sub> = 350 K; T<sub>f</sub> = 300 K; h = 10 W/(m²·K)</td><td>q″<sub>conv</sub> = 10(350 − 300) = +500 W/m².<br>q<sub>conv</sub> = 0.10(500) = <strong>+50 W</strong>, outward from wall.</td></tr><tr><td><strong>C — Radiation</strong><br>Black surface, T = 350 K</td><td>E<sub>b</sub> = 5.67 × 10⁻⁸(350)⁴ = 850.85 W/m².<br>q<sub>emit</sub> = 0.10E<sub>b</sub> = <strong>85.09 W</strong> emitted.</td></tr></tbody></table></div><p>Conduction and convection happen to give equal rates for these inputs. The radiation result is an emitted rate, so it cannot rank net heat losses without irradiation information.</p><h3>Diagnose an incomplete energy balance</h3><p>A black plate at 350 K has area 0.10 m², external air at 300 K and h = 20 W/(m²·K). A student adds 100 W of convection and 85.09 W of emission and concludes that the total heat loss is 185.09 W.</p><details><summary>Is the student’s conclusion justified?</summary><p>No. The absorbed radiation rate is missing. If it is supplied as 40 W and there are no other heat-transfer paths, the net outward rate is 100 + 85.09 − 40 = 145.09 W. For a uniform given absorbed flux G<sub>abs</sub>, the net outward radiative flux is the emission minus G<sub>abs</sub>.</p><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="Net outward radiation flux equals emitted flux minus absorbed irradiation"><msubsup><mi>q</mi><mi mathvariant="normal">rad,net</mi><mo>″</mo></msubsup><mo>=</mo><mrow><mrow><mi>σ</mi><msup><msub><mi>T</mi><mi>w</mi></msub><mn>4</mn></msup></mrow><mo>−</mo><msub><mi>G</mi><mi>abs</mi></msub></mrow></math></div></details><div class="callout"><strong>Model-selection checklist:</strong> Identify the mechanism and the required rate; specify gradient, reference temperature or absolute temperature; check coefficient, area, direction, units and limitations. Add only separate, consistently signed net transfers in an energy balance.</div></section>
+<section id="explore"><h2>3. Explore the model</h2><p>Compare the temperature response of three <strong>independent</strong> models: conduction with a prescribed linear profile, external convection with prescribed h, and blackbody emission. They share a variable temperature for comparison, not a common coupled surface balance.</p><p><strong>Predict first:</strong> At what temperature do conduction and convection vanish? Does blackbody emission also vanish there? How does making a wall thinner affect its conductive flux at fixed face temperatures?</p>
+<div class="cols"><div class="controls"><h3>Set the model inputs</h3><p class="muted">Fixed reference: T<sub>2</sub> = T<sub>f</sub> = 300 K; k = 0.20 W/(m·K). Positive x is from face 1 to face 2.</p><label for="explore-temp">Variable face / surface temperature <output id="explore-temp-out" for="explore-temp">350 K</output></label><input id="explore-temp" type="range" min="250" max="600" step="10" value="350"><label for="explore-thick">Conduction thickness <output id="explore-thick-out" for="explore-thick">20 mm</output></label><input id="explore-thick" type="range" min="5" max="50" step="5" value="20"><label for="explore-h">Convection coefficient <output id="explore-h-out" for="explore-h">10 W/(m²·K)</output></label><input id="explore-h" type="range" min="5" max="50" step="5" value="10"><div class="small-actions"><button id="explore-reset" type="button" class="secondary">Reset baseline</button></div><p class="model-note">The reference temperature is used for conduction and convection only. The radiation curve does not subtract incoming irradiation.</p></div><div><h3>Flux versus temperature</h3><div class="plot-wrap" id="explore-plot-wrap" role="region" aria-label="Interactive heat-flux graph"><svg id="explore-plot" viewBox="0 0 640 360" role="img" aria-labelledby="explore-plot-title explore-plot-desc"><title id="explore-plot-title">Signed conductive and convective fluxes and blackbody emission versus temperature</title><desc id="explore-plot-desc">A plot of independent models, with markers at the selected temperature. The blackbody curve is emission only.</desc><g id="explore-plot-content"></g></svg></div><div class="plot-legend" aria-label="Graph legend"><span class="legend-key"><span aria-hidden="true"></span>Conduction (solid, circle)</span><span class="legend-key dashed"><span aria-hidden="true"></span>Convection (dashed, square)</span><span class="legend-key dotted"><span aria-hidden="true"></span>Emission (dotted, diamond)</span></div></div></div>
+<div class="stats"><div class="stat"><small>Signed conduction</small><strong><output id="explore-cond">500.0</output> W/m²</strong><small id="explore-cond-dir">Toward face 2</small></div><div class="stat"><small>Signed convection</small><strong><output id="explore-conv">500.0</output> W/m²</strong><small id="explore-conv-dir">Outward to fluid</small></div><div class="stat"><small>Blackbody emission</small><strong><output id="explore-emit">850.9</output> W/m²</strong><small>Not net radiation</small></div></div><p class="callout" id="explore-summary" role="status" aria-live="polite">At 350 K, the conduction and convection fluxes coincide; emission is a distinct quantity.</p><details><summary>Explain the shape of the curves</summary><p>With constant k, thickness and h, conductive and convective fluxes are proportional to T − 300 K. Their signed values cross zero at 300 K and change sign. Blackbody emission increases as T⁴, stays positive for T &gt; 0 K and is nonzero at 300 K. Equal conductive and convective slopes occur if k/L = h; this is a special case, not a general equality.</p></details></section>
+<section id="challenge"><h2>4. Engineering design challenge</h2><p>Design a black heat-rejection plate for a piece of thermal equipment. At the specified operating condition of T<sub>w</sub> = 350 K and T<sub>f</sub> = 300 K, its exposed surface must reject at least <strong>175 W</strong> net. A uniform absorbed radiant flux of G<sub>abs</sub> = 400 W/m² is supplied independently of the air temperature.</p><div class="callout"><strong>Design constraints:</strong> exposed area A between 0.05 and 0.18 m² in 0.01 m² steps; prescribed h from 5 to 25 W/(m²·K) in steps of 5. Both convection and radiation act on the same uniform exposed area. No other heat-transfer paths are included in this illustrative balance. First meet the heat-rejection requirement, then prefer the smallest available h and, for that h, the smallest area.</div><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="Net outward heat rejection equals area times convection flux plus emitted flux minus absorbed flux"><msub><mi>q</mi><mi>out</mi></msub><mo>=</mo><mrow><mi>A</mi><mo>[</mo><mrow><mi>h</mi><mrow><mo>(</mo><mrow><msub><mi>T</mi><mi>w</mi></msub><mo>−</mo><msub><mi>T</mi><mi>f</mi></msub></mrow><mo>)</mo></mrow></mrow><mo>+</mo><mi>σ</mi><msup><msub><mi>T</mi><mi>w</mi></msub><mn>4</mn></msup><mo>−</mo><msub><mi>G</mi><mi>abs</mi></msub><mo>]</mo></mrow></math></div><p class="muted">At these fixed temperatures this expression estimates the net outward rate. It does not solve for actual surface temperature, predict a fan speed or calculate fan power. Smaller h is an illustrative preference for less intensive convective heat transfer, not a measured operating-cost model.</p><div class="cols"><div class="controls"><h3>Choose a design</h3><label for="challenge-area">Exposed area <output id="challenge-area-out" for="challenge-area">0.10 m²</output></label><input id="challenge-area" type="range" min="5" max="18" step="1" value="10" aria-valuetext="0.10 square metres"><label for="challenge-h">Prescribed h <output id="challenge-h-out" for="challenge-h">20 W/(m²·K)</output></label><input id="challenge-h" type="range" min="5" max="25" step="5" value="20"><div class="small-actions"><button type="button" id="challenge-check">Evaluate design</button><button type="button" id="challenge-reset" class="secondary">Reset</button></div></div><div><h3>Energy accounting</h3><div class="table-wrap"><table><thead><tr><th scope="col">Transfer</th><th scope="col">Rate (W)</th></tr></thead><tbody><tr><td>Convection outward</td><td id="challenge-conv">100.00</td></tr><tr><td>Blackbody emission outward</td><td id="challenge-emit">85.09</td></tr><tr><td>Absorbed irradiation inward (subtract)</td><td id="challenge-abs">40.00</td></tr><tr><th scope="row">Net outward heat rejection</th><td><strong id="challenge-net">145.09</strong></td></tr></tbody></table></div><div class="plot-wrap" id="challenge-visual"><svg viewBox="0 0 400 112" role="img" aria-labelledby="challenge-visual-title challenge-visual-desc"><title id="challenge-visual-title">Net heat rejection against target</title><desc id="challenge-visual-desc">Horizontal bar showing the calculated net outward rate and a dashed marker at the 175 watt target.</desc><rect x="14" y="37" width="372" height="23" rx="4" fill="var(--panel)" stroke="var(--line)"/><rect id="challenge-bar" x="14" y="37" width="0" height="23" rx="4" fill="var(--teal)"/><line x1="217.4375" y1="28" x2="217.4375" y2="74" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 3"/><text x="217.4375" y="20" text-anchor="middle" font-size="12" fill="var(--ink)">Target 175 W</text><text x="14" y="88" font-size="12" fill="var(--muted)">0 W</text><text x="386" y="88" text-anchor="end" font-size="12" fill="var(--muted)">320 W</text></svg></div></div></div><div class="challenge-feedback" id="challenge-feedback" role="status" aria-live="polite">Choose a design, then evaluate it. Try increasing area rather than assuming the highest h is always best.</div><details><summary>What does a passing design establish?</summary><p>Under the stated fixed-temperature model, the chosen area and h provide at least the required net rejection. Real equipment may have a different surface temperature, nonuniform h, nonblack emissivity or additional transfer paths. Those require more detailed modelling. Compare two feasible designs with different h and area to see the trade-off.</p></details></section>
+<section id="python"><h2>5. Investigate with Python</h2><p>Edit and run each independent cell. The browser downloads Python on first use, and additional scientific packages on demand. This requires internet access initially; no Python installation is needed. Use Stop if execution takes too long.</p><div id="runtime-banner"><span id="runtime-status" role="status">Python runtime: not loaded</span><button id="stop-python" class="secondary" disabled>Stop Python</button></div><article class="py-cell" data-cell="1"><h3>Compare the three flux laws</h3><p>Predict the sign changes and the effect of halving thickness before editing L_mm, h, or selected_T. Run the cell to generate the numerical results and a plot. The three models are independent; emission is not net radiation.</p><label class="editor-label" for="code-1">Editable Python code</label><textarea class="py-editor" id="code-1" spellcheck="false" autocapitalize="off" autocomplete="off">import math
+import matplotlib.pyplot as plt
+
+# Illustrative inputs (SI units except L_mm)
+k = 0.20          # W/(m K)
+L_mm = 20.0       # mm
+h = 10.0          # W/(m^2 K)
+T_ref = 300.0     # K, conduction and convection
+selected_T = 350.0  # K
+sigma = 5.67e-8   # W/(m^2 K^4)
+
+params = (k, L_mm, h, T_ref, selected_T)
+if not all(math.isfinite(x) for x in params):
+    raise ValueError(&quot;Use finite parameter values.&quot;)
+if k &lt;= 0 or L_mm &lt;= 0 or h &lt; 0:
+    raise ValueError(&quot;Require k &gt; 0, L_mm &gt; 0, h &gt;= 0.&quot;)
+if not (0 &lt; T_ref &lt;= 2000 and 0 &lt; selected_T &lt;= 2000):
+    raise ValueError(&quot;Use absolute temperatures between 0 and 2000 K.&quot;)
+
+L = L_mm / 1000
+
+def fluxes(T):
+    return k * (T - T_ref) / L, h * (T - T_ref), sigma * T**4
+
+q_cond, q_conv, E_b = fluxes(selected_T)
+print(f&quot;Selected temperature = {selected_T:.1f} K&quot;)
+print(f&quot;Signed conduction = {q_cond:.2f} W/m^2&quot;)
+print(f&quot;Signed convection = {q_conv:.2f} W/m^2&quot;)
+print(f&quot;Blackbody emission = {E_b:.2f} W/m^2 (not net)&quot;)
+print(f&quot;Emission at T_ref = {sigma*T_ref**4:.2f} W/m^2&quot;)
+
+# Fixed temperature sweep; expand if investigating other temperatures.
+Ts = list(range(250, 601, 5))
+cs, vs, es = zip(*(fluxes(T) for T in Ts))
+fig, ax = plt.subplots(figsize=(7.2, 4.5))
+ax.plot(Ts, cs, &#x27;-&#x27;, linewidth=2.5, label=&#x27;Conduction (signed)&#x27;)
+ax.plot(Ts, vs, &#x27;--&#x27;, linewidth=2, label=&#x27;Convection (signed)&#x27;)
+ax.plot(Ts, es, &#x27;:&#x27;, linewidth=2.5, label=&#x27;Blackbody emission&#x27;)
+ax.axhline(0, color=&#x27;0.4&#x27;, linewidth=0.8)
+ax.set(xlabel=&#x27;Temperature (K)&#x27;, ylabel=&#x27;Flux (W/m²)&#x27;,
+       title=&#x27;Independent heat-transfer models&#x27;)
+ax.grid(alpha=0.25)
+ax.legend()
+fig.tight_layout()
+plt.show()
+</textarea><div class="py-actions"><button type="button" class="run-python" data-run="1">▶ Run Python</button><button type="button" class="secondary" data-reset="1">Reset code</button><button type="button" class="secondary" data-clear="1">Clear output</button></div><div class="cell-status" id="status-1" role="status" aria-live="polite">Ready · not executed</div><pre class="py-output" id="output-1" aria-live="polite">Output will appear here.</pre><div class="py-plots" id="plots-1"></div></article><article class="py-cell" data-cell="2"><h3>Search the constrained heat-rejection designs</h3><p>Run an exhaustive search over the available h and area options. Then change target_W or absorbed_flux and see whether a preferred design still exists. Compare a lower-h, larger-area design with a higher-h, smaller-area design. Each case uses fixed temperatures and prescribed absorption.</p><label class="editor-label" for="code-2">Editable Python code</label><textarea class="py-editor" id="code-2" spellcheck="false" autocapitalize="off" autocomplete="off">import math
+
+T_wall, T_fluid = 350.0, 300.0  # K
+sigma = 5.67e-8                 # W/(m^2 K^4)
+absorbed_flux = 400.0           # W/m^2, supplied
+target_W = 175.0               # W, required net rejection
+# Discrete design options: h (W/(m^2 K)) and area in 0.01 m^2 units
+h_options = [5, 10, 15, 20, 25]
+area_steps = range(5, 19)
+
+if not all(math.isfinite(x) for x in (T_wall, T_fluid, absorbed_flux, target_W)):
+    raise ValueError(&quot;Use finite inputs.&quot;)
+if not (0 &lt; T_fluid &lt; T_wall &lt;= 2000 and absorbed_flux &gt;= 0 and target_W &gt; 0):
+    raise ValueError(&quot;Use a hot wall, positive kelvin temperatures, and nonnegative irradiation.&quot;)
+if not h_options or len(h_options) &gt; 100 or any(not math.isfinite(h) or h &lt;= 0 for h in h_options):
+    raise ValueError(&quot;Use 1–100 positive finite h values.&quot;)
+if not 0 &lt; len(area_steps) &lt;= 1000 or any(not isinstance(a, int) or a &lt;= 0 for a in area_steps):
+    raise ValueError(&quot;Use 1–1000 positive integer area steps.&quot;)
+
+feasible = []
+for h in sorted(set(h_options)):
+    for a in sorted(set(area_steps)):
+        A = a / 100.0
+        q_conv = h * A * (T_wall - T_fluid)
+        q_emit = A * sigma * T_wall**4
+        q_abs = A * absorbed_flux
+        q_net = q_conv + q_emit - q_abs
+        if q_net &gt;= target_W:
+            feasible.append((h, A, q_net))
+
+print(f&quot;Feasible options: {len(feasible)}&quot;)
+if feasible:
+    # Lexicographic preference: first smaller h, then smaller A.
+    best = min(feasible, key=lambda r: (r[0], r[1]))
+    smallest_area = min(feasible, key=lambda r: (r[1], r[0]))
+    print(f&quot;Preferred: h={best[0]:g} W/(m^2 K), A={best[1]:.2f} m^2,&quot;)
+    print(f&quot;net rejection={best[2]:.2f} W&quot;)
+    print(f&quot;Smallest-area option: h={smallest_area[0]:g} W/(m^2 K),&quot;)
+    print(f&quot;A={smallest_area[1]:.2f} m^2, net={smallest_area[2]:.2f} W&quot;)
+else:
+    print(&quot;No design meets the specified target within these options.&quot;)
+</textarea><div class="py-actions"><button type="button" class="run-python" data-run="2">▶ Run Python</button><button type="button" class="secondary" data-reset="2">Reset code</button><button type="button" class="secondary" data-clear="2">Clear output</button></div><div class="cell-status" id="status-2" role="status" aria-live="polite">Ready · not executed</div><pre class="py-output" id="output-2" aria-live="polite">Output will appear here.</pre><div class="py-plots" id="plots-2"></div></article></section>
+<section id="reflect"><h2>6. Reflection questions</h2><ol><li>At what temperature do the signed conduction and convection fluxes vanish in the explorer? Why is the blackbody emission still nonzero, and what additional quantity would you need to establish its net radiation?</li><li>Use the wall-gradient definition to explain why two external flows of the same fluid at the same wall-to-fluid temperature difference can have different convection coefficients.</li><li>Compare the preferred design with a feasible smaller-area, higher-h design. What missing physical information would be required to choose a real fan or predict the operating temperature?</li></ol></section>
+<section id="quiz"><h2>7. Check your understanding</h2><p>Answer the questions and check your understanding. This is a formative, local self-check, not a recorded grade.</p><form id="lesson-quiz"><fieldset data-answer="0" data-explanation="Fourier’s law uses the local gradient, Newton’s relation the specified wall-to-fluid difference, and Stefan–Boltzmann emission the absolute surface temperature raised to the fourth power."><legend>1. Which set correctly identifies the driving quantities used in these laws?</legend><label><input type="radio" name="q-1" value="0"><span>Conduction: temperature gradient; convection: wall-to-fluid difference; blackbody emission: absolute temperature to the fourth power.</span></label><label><input type="radio" name="q-1" value="1"><span>Conduction: absolute temperature; convection: temperature gradient only; blackbody emission: temperature difference.</span></label><label><input type="radio" name="q-1" value="2"><span>All three laws depend only on the same temperature difference.</span></label><div class="quiz-feedback" role="status" hidden></div></fieldset><fieldset data-answer="1" data-explanation="Fourier’s law gives −k dT/dx = −2(200) = −400 W/m². The flux points toward decreasing temperature."><legend>2. A material has k = 2 W/(m·K) and a uniform gradient of +200 K/m in the x direction. What is its signed conductive flux?</legend><label><input type="radio" name="q-2" value="0"><span>+400 W/m², toward positive x.</span></label><label><input type="radio" name="q-2" value="1"><span>−400 W/m², toward negative x.</span></label><label><input type="radio" name="q-2" value="2"><span>−100 W/m², toward negative x.</span></label><div class="quiz-feedback" role="status" hidden></div></fieldset><fieldset data-answer="2" data-explanation="q = h A (Tw − Tf) = 20(0.10)(300 − 330) = −60 W; heat enters the wall."><legend>3. An external flow at 330 K contacts a wall at 300 K with uniform h = 20 W/(m²·K) over A = 0.10 m². What is the signed convection rate outward from the wall?</legend><label><input type="radio" name="q-3" value="0"><span>+60 W</span></label><label><input type="radio" name="q-3" value="1"><span>−600 W</span></label><label><input type="radio" name="q-3" value="2"><span>−60 W</span></label><div class="quiz-feedback" role="status" hidden></div></fieldset><fieldset data-answer="0" data-explanation="The interfacial relationship h = −kf(∂T/∂n)wf/(Tw − Tf) makes h proportional to the gradient magnitude for fixed conductivity and temperature difference."><legend>4. At fixed fluid conductivity and nonzero wall-to-fluid temperature difference, what happens to h when the magnitude of the appropriately directed fluid-side wall temperature gradient doubles?</legend><label><input type="radio" name="q-4" value="0"><span>It doubles.</span></label><label><input type="radio" name="q-4" value="1"><span>It stays constant because h is a fluid property.</span></label><label><input type="radio" name="q-4" value="2"><span>It halves.</span></label><div class="quiz-feedback" role="status" hidden></div></fieldset><fieldset data-answer="1" data-explanation="The emission ratio is (600/300)^4 = 16. The emission law alone does not determine net exchange."><legend>5. A blackbody at 600 K and an equal-area blackbody at 300 K are compared. What follows from the Stefan–Boltzmann law alone?</legend><label><input type="radio" name="q-5" value="0"><span>The hotter body has twice the emitted power.</span></label><label><input type="radio" name="q-5" value="1"><span>The hotter body has 16 times the emitted power; net exchange requires incoming radiation information.</span></label><label><input type="radio" name="q-5" value="2"><span>The hotter body has 16 times the net heat loss under any surroundings.</span></label><div class="quiz-feedback" role="status" hidden></div></fieldset><fieldset data-answer="2" data-explanation="Outward convection and emission are positive, but absorbed radiation enters the surface: 100 + 85.09 − 40 = 145.09 W."><legend>6. A black plate has outward convection of 100 W, emission of 85.09 W and known absorbed radiation of 40 W. With no other transfer paths, what is its net outward heat rate?</legend><label><input type="radio" name="q-6" value="0"><span>185.09 W</span></label><label><input type="radio" name="q-6" value="1"><span>225.09 W</span></label><label><input type="radio" name="q-6" value="2"><span>145.09 W</span></label><div class="quiz-feedback" role="status" hidden></div></fieldset><div class="py-actions"><button type="submit">Check answers</button><button type="reset" class="secondary">Reset quiz</button></div><p id="quiz-result" role="status" aria-live="polite"></p></form></section>
+<section id="summary"><h2>8. Key takeaways</h2><ul><li>Fourier’s law relates signed conductive flux to the local temperature gradient and material conductivity.</li><li>Newton’s cooling relation defines a convection coefficient that depends on the fluid-side temperature field, flow and geometry, not only on the fluid material.</li><li>The Stefan–Boltzmann law predicts blackbody emission from absolute temperature. Net radiation additionally requires the absorbed irradiation.</li><li>Use a consistent sign convention, uniform-area assumptions and distinct net transfers when combining models in an energy balance.</li></ul><p><strong>Continue exploring:</strong> Steady-state conduction combines energy conservation with Fourier’s law to determine heat rates and temperature distributions rather than prescribing the temperature profile. Detailed internal convection and radiative exchange extend the simple models used here.</p></section>
+</main><footer>Reference: S. P. Sukhatme, A Textbook on Heat Transfer, 4th ed., Universities Press (2005), §1.4, printed pp. 17–20, equations 1.4.16–1.4.22 and Tables 1.2–1.3. Original schematics; all exercise and design inputs are illustrative. Version 0.1.</footer>
+<script type="text/plain" id="py-worker">
+let runtime = null;
+const CDN = "https://cdn.jsdelivr.net/pyodide/v0.27.7/full/";
+const send = (type, payload={}) => self.postMessage({type,...payload});
+async function setup() {
+  if (runtime) return runtime;
+  send("status",{text:"Downloading Python runtime (first run)…"});
+  importScripts(CDN+"pyodide.js");
+  runtime = await loadPyodide({indexURL:CDN});
+  return runtime;
+}
+self.onmessage=async ({data})=>{
+  if(data.type!=="run")return;
+  let ns=null;
+  try {
+    const py = await setup();
+    send("status",{text:"Checking Python package dependencies…"});
+    py.setStdout({batched:s=>send("stdout",{text:s+"\n"})});
+    py.setStderr({batched:s=>send("stderr",{text:s+"\n"})});
+    await py.loadPackagesFromImports(data.code);
+    py.runPython("import sys\nif 'matplotlib.pyplot' in sys.modules:\n    sys.modules['matplotlib.pyplot'].close('all')");
+    if(data.code.includes("matplotlib")){
+      py.runPython("import matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\nplt.show = lambda *a, **kw: None");
+    }
+    ns=py.globals.get("dict")();
+    ns.set("__name__","__main__");
+    send("status",{text:"Executing Python…"});
+    const result=await py.runPythonAsync(data.code,{globals:ns});
+    if(result!==undefined && result!==null){
+      send("stdout",{text:String(result)+"\n"});
+      if(typeof result==="object" && typeof result.destroy==="function")result.destroy();
+    }
+    const images=py.runPython(`import sys, json, io, base64
+_images = []
+if 'matplotlib.pyplot' in sys.modules:
+    _plt = sys.modules['matplotlib.pyplot']
+    for _num in _plt.get_fignums():
+        _buf = io.BytesIO()
+        _plt.figure(_num).savefig(_buf, format="png", dpi=120, bbox_inches="tight")
+        _images.append(base64.b64encode(_buf.getvalue()).decode("ascii"))
+    _plt.close("all")
+json.dumps(_images)`);
+    send("done",{images:JSON.parse(images)});
+  } catch(error) {
+    send("error",{text:String(error)});
+  } finally {
+    if(ns) ns.destroy();
+  }
+};
+</script>
+<script>
+const $=id=>document.getElementById(id);
+const theme=$("lesson-theme");
+function setTheme(){document.documentElement.dataset.theme=theme.value;try{localStorage.setItem("tf-lesson-theme",theme.value)}catch(_){}}
+try{const t=localStorage.getItem("tf-lesson-theme");if(["default","dark","contrast"].includes(t))theme.value=t}catch(_){}
+theme.addEventListener("change",setTheme);setTheme();
+const initialCodes = Object.fromEntries(Array.from(document.querySelectorAll(".py-editor"),e=>[e.id.slice(5),e.value]));
+let pythonWorker=null, workerUrl=null, running=null;
+const statusText=(n,text)=>$("status-"+n).textContent=text;
+function disposeWorker(){
+  if(pythonWorker)pythonWorker.terminate();
+  if(workerUrl)URL.revokeObjectURL(workerUrl);
+  pythonWorker=null;workerUrl=null;
+}
+function unlock(){
+  document.querySelectorAll(".run-python, [data-reset], [data-clear]").forEach(b=>b.disabled=false);
+  $("stop-python").disabled=true;
+  running=null;
+}
+function finishError(message){
+  if(!running)return;const n=running;
+  $("output-"+n).textContent+="\n"+message;
+  $("output-"+n).classList.add("py-error");
+  statusText(n,"Execution failed — inspect the error or retry.");
+  $("runtime-status").textContent="Python stopped; retry to restart";
+  disposeWorker();unlock();
+}
+function createWorker(){
+  workerUrl=URL.createObjectURL(new Blob([$("py-worker").textContent],{type:"text/javascript"}));
+  pythonWorker=new Worker(workerUrl);
+  pythonWorker.onmessage=({data})=>{
+    if(!running)return;const n=running;
+    if(data.type==="status"){
+      statusText(n,data.text);$("runtime-status").textContent=data.text;
+    }else if(data.type==="stdout"||data.type==="stderr"){
+      $("output-"+n).textContent+=data.text;
+    }else if(data.type==="done"){
+      for(const encoded of data.images){
+        const img=document.createElement("img");img.alt="Plot generated by Python Matplotlib";
+        img.src="data:image/png;base64,"+encoded;$("plots-"+n).append(img);
+      }
+      if(!$("output-"+n).textContent.trim())$("output-"+n).textContent="Execution complete (no printed output).";
+      statusText(n,"Completed · Python executed successfully");
+      $("runtime-status").textContent="Python runtime ready";unlock();
+    }else if(data.type==="error")finishError(data.text);
+  };
+  pythonWorker.onerror=e=>finishError(e.message||"Could not start browser Python. Check your connection or browser restrictions.");
+}
+function runCell(n){
+  if(running)return;
+  running=n;
+  document.querySelectorAll(".run-python, [data-reset], [data-clear]").forEach(b=>b.disabled=true);
+  $("stop-python").disabled=false;
+  $("output-"+n).textContent="";$("output-"+n).classList.remove("py-error");$("plots-"+n).replaceChildren();
+  statusText(n,"Starting Python…");$("runtime-status").textContent="Starting Python…";
+  try{
+    if(!pythonWorker)createWorker();
+    pythonWorker.postMessage({type:"run",code:$("code-"+n).value});
+  }catch(e){finishError(String(e));}
+}
+document.querySelectorAll("[data-run]").forEach(b=>b.onclick=()=>runCell(b.dataset.run));
+document.querySelectorAll("[data-reset]").forEach(b=>b.onclick=()=>{
+  const n=b.dataset.reset;$("code-"+n).value=initialCodes[n];statusText(n,"Code reset · run to update results");
+  $("output-"+n).textContent="Output will appear here.";$("output-"+n).classList.remove("py-error");$("plots-"+n).replaceChildren();
+});
+document.querySelectorAll("[data-clear]").forEach(b=>b.onclick=()=>{
+ const n=b.dataset.clear;$("output-"+n).textContent="Output cleared.";$("output-"+n).classList.remove("py-error");$("plots-"+n).replaceChildren();
+});
+$("stop-python").onclick=()=>{
+ if(!running)return;const n=running;disposeWorker();statusText(n,"Stopped by user");$("runtime-status").textContent="Python stopped · run a cell to restart";unlock();
+};
+const form=$("lesson-quiz");
+form.addEventListener("submit",event=>{
+ event.preventDefault();
+ const questions=[...form.querySelectorAll("fieldset")];
+ let score=0,answered=0;
+ questions.forEach(q=>{
+  const choice=q.querySelector("input:checked"),f=q.querySelector(".quiz-feedback");
+  f.hidden=false;
+  if(!choice){f.dataset.correct="false";f.textContent="Not answered. Choose an option before checking.";return;}
+  answered++;const correct=choice.value===q.dataset.answer;if(correct)score++;
+  f.dataset.correct=String(correct);
+  f.textContent=(correct?"Correct. ":"Not quite. ")+q.dataset.explanation;
+ });
+ $("quiz-result").textContent=score+" / "+questions.length+" correct. "+answered+" answered.";
+});
+form.addEventListener("reset",()=>{
+ form.querySelectorAll(".quiz-feedback").forEach(f=>{f.hidden=true;f.textContent=""});
+ $("quiz-result").textContent="";
+});
+</script>
+<script>(()=>{
+  "use strict";
+  const el=id=>document.getElementById(id);
+  const SIGMA=5.67e-8, K=0.20, TREF=300;
+  const NS='http://www.w3.org/2000/svg';
+  const flux=(T,L,h)=>({cond:K*(T-TREF)/L,conv:h*(T-TREF),emit:SIGMA*T**4});
+  const fmt=(v,d=1)=>v.toFixed(d);
+  const svgEl=(tag,attrs={},content='')=>{const node=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>node.setAttribute(k,String(v)));if(content)node.textContent=content;return node;};
+  const add=(g,tag,attrs,text)=>g.appendChild(svgEl(tag,attrs,text));
+  const niceStep=range=>{const target=range/5;const base=10**Math.floor(Math.log10(target));const v=target/base;return (v<=1?1:v<=2?2:v<=5?5:10)*base;};
+  let plottedWidth=0;
+  function draw(T,L,h){
+    const svg=el('explore-plot'),g=el('explore-plot-content');
+    const w=Math.max(265,Math.floor(svg.getBoundingClientRect().width)||480), ht=w<410?305:365;
+    plottedWidth=w;svg.setAttribute('viewBox',`0 0 ${w} ${ht}`);g.replaceChildren();
+    const left=64,right=w-14,top=20,bottom=ht-47;
+    const values=[250,600].flatMap(t=>Object.values(flux(t,L,h)));
+    const step=niceStep(Math.max(...values,0)-Math.min(...values,0));
+    const ymin=Math.floor(Math.min(...values,0)/step)*step;
+    const ymax=Math.ceil(Math.max(...values,0)/step)*step;
+    const x=t=>left+(t-250)*(right-left)/350;
+    const y=v=>bottom-(v-ymin)*(bottom-top)/(ymax-ymin);
+    const mk=(tag,attrs,text)=>add(g,tag,attrs,text);
+    mk('rect',{x:left,y:top,width:right-left,height:bottom-top,fill:'var(--surface)',stroke:'var(--line)'});
+    for(let val=ymin;val<=ymax+1e-8;val+=step){
+      mk('line',{x1:left,x2:right,y1:y(val),y2:y(val),stroke:val===0?'var(--ink)':'var(--line)','stroke-width':val===0?1.4:1});
+      mk('text',{x:left-7,y:y(val)+4,'font-size':11,'text-anchor':'end',fill:'var(--ink)'},String(val));
+    }
+    const ticks=w<310?[250,350,450,600]:[250,300,400,500,600];
+    ticks.forEach(t=>{mk('line',{x1:x(t),x2:x(t),y1:bottom,y2:bottom+5,stroke:'var(--ink)'});mk('text',{x:x(t),y:bottom+18,'font-size':11,'text-anchor':t===250?'start':t===600?'end':'middle',fill:'var(--ink)'},String(t));});
+    mk('text',{x:(left+right)/2,y:ht-7,'font-size':12,'text-anchor':'middle',fill:'var(--ink)'},'Face / surface temperature (K)');
+    mk('text',{x:14,y:(top+bottom)/2,transform:`rotate(-90 14 ${(top+bottom)/2})`,'font-size':12,'text-anchor':'middle',fill:'var(--ink)'},'Flux (W/m²)');
+    mk('line',{x1:x(T),x2:x(T),y1:top,y2:bottom,stroke:'var(--muted)','stroke-dasharray':'3 4','stroke-width':1});
+    const sets=[{key:'cond',stroke:'var(--teal)',dash:'',width:3.4},{key:'conv',stroke:'var(--orange)',dash:'8 5',width:2.5},{key:'emit',stroke:'var(--ink)',dash:'2 5',width:2.5}];
+    sets.forEach(set=>{
+      let points=[];for(let t=250;t<=600;t+=5)points.push(`${x(t).toFixed(2)},${y(flux(t,L,h)[set.key]).toFixed(2)}`);
+      mk('polyline',{points:points.join(' '),stroke:set.stroke,'stroke-width':set.width,'stroke-dasharray':set.dash,'stroke-linecap':'round',fill:'none'});
+    });
+    const f=flux(T,L,h);const a=x(T);
+    mk('circle',{cx:a,cy:y(f.cond),r:5.6,fill:'var(--surface)',stroke:'var(--teal)','stroke-width':2});
+    mk('rect',{x:a-3.6,y:y(f.conv)-3.6,width:7.2,height:7.2,fill:'var(--surface)',stroke:'var(--orange)','stroke-width':2});
+    const b=y(f.emit);mk('path',{d:`M${a} ${b-4.5}L${a+4.5} ${b}L${a} ${b+4.5}L${a-4.5} ${b}Z`,fill:'var(--surface)',stroke:'var(--ink)','stroke-width':2});
+    el('explore-plot-desc').textContent=`At ${T} K: conduction ${fmt(f.cond)} W/m², convection ${fmt(f.conv)} W/m², blackbody emission ${fmt(f.emit)} W/m². The emission curve is not net heat loss.`;
+  }
+  function readExplore(){return {T:Number(el('explore-temp').value),mm:Number(el('explore-thick').value),h:Number(el('explore-h').value)};}
+  function updateExplore(){
+    const {T,mm,h}=readExplore();
+    if(![T,mm,h].every(Number.isFinite)||T<250||T>600||mm<5||mm>50||h<5||h>50){el('explore-summary').textContent='Invalid parameter. Reset the model.';return;}
+    const f=flux(T,mm/1000,h);
+    el('explore-temp-out').textContent=`${T} K`;el('explore-thick-out').textContent=`${mm} mm`;el('explore-h-out').textContent=`${h} W/(m²·K)`;
+    el('explore-temp').setAttribute('aria-valuetext',`${T} kelvin`);el('explore-thick').setAttribute('aria-valuetext',`${mm} millimetres`);el('explore-h').setAttribute('aria-valuetext',`${h} watts per square metre kelvin`);
+    el('explore-cond').textContent=fmt(f.cond);el('explore-conv').textContent=fmt(f.conv);el('explore-emit').textContent=fmt(f.emit);
+    el('explore-cond-dir').textContent=f.cond>0?'Toward face 2':f.cond<0?'Toward face 1':'Zero flux';
+    el('explore-conv-dir').textContent=f.conv>0?'Outward to fluid':f.conv<0?'Inward from fluid':'Zero flux';
+    const same=Math.abs(K/(mm/1000)-h)<1e-8;
+    let msg=T===300?'The conduction and convection driving differences are zero, but the blackbody still emits radiation. Its net radiation is not known without absorption.':T<300?'Both signed transfer fluxes are negative: heat flows toward face 1 and from the fluid into the cooler wall. Blackbody emission remains positive.':'At this temperature the conduction and convection fluxes are positive. Emission is an outgoing radiative component, not a net loss.';
+    if(same)msg+=' The two linear curves coincide because k/L = h.';
+    el('explore-summary').textContent=msg;draw(T,mm/1000,h);
+  }
+  ['explore-temp','explore-thick','explore-h'].forEach(id=>el(id).addEventListener('input',updateExplore));
+  el('explore-reset').addEventListener('click',()=>{el('explore-temp').value=350;el('explore-thick').value=20;el('explore-h').value=10;updateExplore();});
+  if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>{const w=Math.max(265,Math.floor(el('explore-plot').getBoundingClientRect().width)||480);if(w!==plottedWidth){const {T,mm,h}=readExplore();draw(T,mm/1000,h);}}).observe(el('explore-plot-wrap'));
+  else window.addEventListener('resize',()=>{const {T,mm,h}=readExplore();draw(T,mm/1000,h);});
+  const TARGET=175, TW=350, TF=300, ABSORBED=400, MIN_A=5, MAX_A=18;
+  const design=(units,h)=>{const A=units/100,conv=A*h*(TW-TF),emit=A*SIGMA*TW**4,abs=A*ABSORBED;return {A,h,conv,emit,abs,net:conv+emit-abs};};
+  function preferred(){for(let h=5;h<=25;h+=5)for(let a=MIN_A;a<=MAX_A;a++){const r=design(a,h);if(r.net>=TARGET)return r;}return null;}
+  function readDesign(){const a=Number(el('challenge-area').value),h=Number(el('challenge-h').value);if(!Number.isInteger(a)||a<MIN_A||a>MAX_A||![5,10,15,20,25].includes(h))return null;return design(a,h);}
+  function preview(){
+    const r=readDesign(), feedback=el('challenge-feedback');
+    if(!r){feedback.textContent='Invalid design parameters. Reset and try again.';return null;}
+    el('challenge-area-out').textContent=`${fmt(r.A,2)} m²`;el('challenge-h-out').textContent=`${r.h} W/(m²·K)`;el('challenge-area').setAttribute('aria-valuetext',`${fmt(r.A,2)} square metres`);el('challenge-h').setAttribute('aria-valuetext',`${r.h} watts per square metre kelvin`);
+    ['conv','emit','abs','net'].forEach(k=>el('challenge-'+k).textContent=fmt(r[k],2));
+    el('challenge-bar').setAttribute('width',Math.max(0,Math.min(372,372*r.net/320)));
+    el('challenge-visual-desc').textContent=`Net outward rate ${fmt(r.net,2)} watts; target ${TARGET} watts.`;
+    delete feedback.dataset.pass;feedback.textContent='Evaluate this design against the 175 W target and the preference for lower h, then smaller area.';return r;
+  }
+  ['challenge-area','challenge-h'].forEach(id=>el(id).addEventListener('input',preview));
+  el('challenge-check').addEventListener('click',()=>{
+    const r=preview(),f=el('challenge-feedback');if(!r)return;
+    const pass=r.net>=TARGET;f.dataset.pass=String(pass);
+    if(!pass){const lack=TARGET-r.net;const needed=TARGET/(r.h*(TW-TF)+SIGMA*TW**4-ABSORBED);f.textContent=`Revise: short by ${fmt(lack,2)} W. `+(needed>MAX_A/100?'Even the maximum permitted area is insufficient at this h. Try the next higher h.':`At this h, the continuous-area requirement is ${fmt(needed,3)} m². Choose the next available area step at or above it.`);return;}
+    const best=preferred();
+    if(best&&r.h===best.h&&Math.abs(r.A-best.A)<1e-8){f.textContent=`Preferred feasible design: net rejection ${fmt(r.net,2)} W meets the target. No smaller available h can meet the target within the area limit; no smaller available area works at this h.`;}
+    else if(best&&r.h>best.h){f.textContent=`Feasible: net rejection ${fmt(r.net,2)} W. A lower available h can meet the target if you increase area appropriately. Try reducing h by one step and reassessing.`;}
+    else{f.textContent=`Feasible: net rejection ${fmt(r.net,2)} W. Try a smaller area at this h while maintaining the required rejection.`;}
+  });
+  el('challenge-reset').addEventListener('click',()=>{el('challenge-area').value=10;el('challenge-h').value=20;preview();});
+  updateExplore();preview();
+})();</script>
+</body></html>
