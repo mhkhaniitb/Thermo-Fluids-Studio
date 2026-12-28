@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en" data-theme="laboratory"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Crossword 1 | Applied Thermodynamics</title>
+<style>
+/* Shared design tokens: use these in future games and virtual laboratories. */
+:root {
+ color-scheme: light;
+ --ink:#18313b;--muted:#536b75;--line:#d9e4e5;--paper:#f3f7f7;
+ --white:#fff;--surface:#fff;--subtle:#edf4f3;--teal:#005f99;
+ --teal2:#e6f1fa;--teal-lite:var(--teal2);--amber:#964600;--amber2:#fff3e0;
+ --blue:#005f99;--blue2:#e8f3fc;--red:#964600;
+ --header:#16343b;--header-text:#f6fbfa;--header-muted:#b9d1d4;
+ --action:#005f99;--on-action:#fff;--focus:#005f99;--graph-grid:#dce5e7;
+ --graph-axis:#546975;--diagram:#f4f8f8;--r:16px;
+ --boundary:#627584;--core:#184c78;--core-text:#fff;--coat:#f4d5a0;--hatch:#805013;--diagram-stroke:#263b49;
+ --air:#005f99;--curve:#005f99;--reference:#495762;--target:#964600;--critical:#005f99;--breakeven:#964600;--point:#182c3e;
+ --hero-air:#c4e5ff;--hero-outline:#fff;--hero-coat:#f4d5a0;--hero-hatch:#805013;
+ --shadow:0 4px 22px #16353b0a;--font:system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+:root[data-theme="engineering"] {
+ color-scheme:dark;
+ --ink:#e5edf6;--muted:#b1c0d1;--line:#34475d;--paper:#101923;
+ --white:#182533;--surface:#182533;--subtle:#203145;--teal:#a5d8ff;
+ --teal2:#203a55;--amber:#ffbf79;--amber2:#432d1c;--blue:#a5d8ff;
+ --blue2:#203a55;--red:#ffbf79;--header:#0b141e;--header-text:#e5edf6;
+ --header-muted:#b1c0d1;--action:#a5d8ff;--on-action:#102438;--focus:#a5d8ff;
+ --graph-grid:#304359;--graph-axis:#91a7bc;--diagram:#111e2d;--r:8px;
+ --boundary:#a2b4c6;--core:#295477;--core-text:#fff;--coat:#f1c789;--hatch:#71451a;--diagram-stroke:#e5edf6;
+ --air:#a5d8ff;--curve:#a5d8ff;--reference:#b1c0d1;--target:#ffbf79;--critical:#a5d8ff;--breakeven:#ffbf79;--point:#fff;
+ --hero-air:#c4e5ff;--hero-outline:#fff;--hero-coat:#f1c789;--hero-hatch:#71451a;
+ --shadow:0 6px 22px #0002;
+}
+:root[data-theme="classroom"] {
+ color-scheme:light;
+ --ink:#202735;--muted:#454e5d;--line:#ccd1d9;--paper:#faf8f3;
+ --white:#fff;--surface:#fff;--subtle:#f0ede5;--teal:#244eb0;
+ --teal2:#e9efff;--amber:#99480c;--amber2:#fff0d8;--blue:#2459b6;
+ --blue2:#e9efff;--red:#99480c;--header:#233760;--header-text:#fff;
+ --header-muted:#dce5fb;--action:#244eb0;--on-action:#fff;--focus:#244eb0;
+ --graph-grid:#dce0e6;--graph-axis:#6d7788;--diagram:#f7f5ee;--r:12px;
+ --boundary:#5b6677;--core:#233760;--core-text:#fff;--coat:#f4d5a0;--hatch:#805013;--diagram-stroke:#202735;
+ --air:#244eb0;--curve:#244eb0;--reference:#454e5d;--target:#99480c;--critical:#244eb0;--breakeven:#99480c;--point:#202735;
+ --hero-air:#dce5fb;--hero-outline:#fff;--hero-coat:#f4d5a0;--hero-hatch:#805013;
+ --shadow:none;
+}
+:root[data-theme="monochrome"] {
+ color-scheme:light;
+ --ink:#171717;--muted:#444;--line:#c3c3c3;--paper:#f5f5f5;--white:#fff;--surface:#fff;--subtle:#eee;
+ --teal:#222;--teal2:#e9e9e9;--amber:#333;--amber2:#ececec;--blue:#222;--blue2:#e9e9e9;--red:#222;
+ --header:#202020;--header-text:#fff;--header-muted:#e5e5e5;--action:#222;--on-action:#fff;--focus:#111;
+ --graph-grid:#ddd;--graph-axis:#555;--diagram:#fafafa;--r:8px;--shadow:none;
+ --boundary:#555;--core:#353535;--core-text:#fff;--coat:#ddd;--hatch:#555;--diagram-stroke:#222;
+ --air:#333;--curve:#171717;--reference:#555;--target:#333;--critical:#222;--breakeven:#333;--point:#111;
+ --hero-air:#eee;--hero-outline:#fff;--hero-coat:#ddd;--hero-hatch:#555;
+}
+html body{background:var(--paper);color:var(--ink);font-family:var(--font)}
+.theme-control{display:flex;gap:7px;align-items:center;white-space:nowrap;font-size:12px;font-weight:650}
+.theme-control select{font:inherit;width:auto;max-width:100%;padding:7px 9px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.theme-control select:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+[data-theme="engineering"] .theme-control select{border-color:var(--graph-axis)}
+
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}button,select,input{font:inherit;color:var(--ink)}button,select{border:1px solid var(--boundary);border-radius:7px;background:var(--surface);padding:9px 13px;cursor:pointer}button.primary{background:var(--action);color:var(--on-action);border-color:var(--action)}button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:2px}button:disabled{opacity:.5;cursor:default}a{color:var(--teal)}.wrap{max-width:1440px;margin:auto;padding:0 24px}.top{background:var(--surface);border-bottom:1px solid var(--line)}.top-inner{display:flex;gap:12px;align-items:center;justify-content:space-between;padding-top:13px;padding-bottom:13px;flex-wrap:wrap}.brand{font-weight:700;text-decoration:none;color:var(--ink)}.appearance{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px}.appearance select{padding:7px 9px}.heading{padding:24px 0 12px}.eyebrow{color:var(--muted);font-size:14px;margin:0 0 5px}h1{font-size:clamp(28px,4vw,42px);line-height:1.12;letter-spacing:-.035em;margin:0 0 9px}p{margin:0 0 12px}.muted{color:var(--muted)}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:6px 0 14px}.actions{display:flex;gap:8px;flex-wrap:wrap}.progress{font-size:14px;font-weight:600;min-width:160px}progress{display:block;width:100%;height:8px;accent-color:var(--action)}.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,360px);gap:16px;align-items:start}.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);min-width:0}.board-card{padding:14px;position:sticky;top:10px}.current-clue{padding:10px 12px;background:var(--subtle);border-left:4px solid var(--action);border-radius:6px;min-height:70px;margin-bottom:10px}.current-clue strong{display:block}.current-clue p{margin:4px 0 0;font-size:14px}.board-box{overflow:auto;overscroll-behavior:contain;max-height:70vh;min-height:260px;padding:10px 5px 15px;scrollbar-width:thin}.grid{display:grid;grid-template-columns:repeat(var(--cols),var(--cell));grid-template-rows:repeat(var(--rows),var(--cell));width:max-content;margin:auto;gap:0;--cell:30px}.sq{position:relative;width:var(--cell);height:var(--cell);border:1px solid var(--boundary);background:var(--surface);color:var(--ink);display:grid;place-items:center}.sq .num{position:absolute;top:0;left:2px;font-size:9px;font-weight:700;line-height:12px;pointer-events:none;z-index:1}.sq input{width:100%;height:100%;padding:7px 0 0;text-align:center;font-weight:700;font-size:17px;background:transparent;border:0;border-radius:0;outline:none;caret-color:transparent;text-transform:uppercase}.sq input:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}.sq.fixed{background:var(--subtle);font-weight:700}.sq.word-selected{background:var(--teal2)}.sq.cell-selected{box-shadow:inset 0 0 0 2px var(--focus);background:var(--teal2)}.sq.correct{box-shadow:inset 0 -3px var(--teal)}.sq.incorrect{outline:2px dashed var(--amber);outline-offset:-3px}.sq.unanswered{border-style:dashed}.sq.correct.cell-selected,.sq.incorrect.cell-selected{outline:2px solid var(--focus);outline-offset:-2px}.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:3px 0 0}.legend span{display:flex;gap:4px;align-items:center}.sample{width:15px;height:15px;border:1px solid var(--boundary);display:inline-block;background:var(--surface)}.sample.ok{box-shadow:inset 0 -3px var(--teal)}.sample.bad{outline:2px dashed var(--amber);outline-offset:-3px}.sample.sel{box-shadow:inset 0 0 0 2px var(--focus);background:var(--teal2)}.clue-card{padding:14px}.clue-card h2{font-size:16px;margin:0 0 9px}.clue-list{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:5px}.clue-list:last-child{margin-bottom:0}.clue-btn{display:flex;gap:8px;text-align:left;width:100%;font-size:14px;align-items:baseline;line-height:1.42;padding:8px;border:1px solid transparent;border-radius:6px}.clue-btn:hover{border-color:var(--boundary)}.clue-btn[aria-pressed=true]{background:var(--teal2);border-color:var(--focus);font-weight:650}.clue-num{font-variant-numeric:tabular-nums;flex:none;font-weight:700;min-width:18px}.clue-text{flex:1}.clue-mark{font-size:12px;font-weight:700;flex:none;color:var(--muted)}.result{margin-bottom:14px;padding:13px 16px;border-left:4px solid var(--action)}.result[hidden]{display:none}.result strong{font-size:20px}.result p{margin:3px 0}footer{padding:20px 0 28px;color:var(--muted);font-size:13px}dialog{background:var(--surface);color:var(--ink);border:1px solid var(--boundary);border-radius:12px;padding:20px;max-width:min(440px,90vw)}dialog::backdrop{background:#0008}dialog form{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}
+@media(max-width:880px){.workspace{grid-template-columns:1fr}.board-card{position:static}.clue-card{display:grid;grid-template-columns:1fr 1fr;gap:12px}.clue-list{margin:0}.board-box{max-height:65vh}}@media(max-width:520px){.wrap{padding:0 12px}.board-card,.clue-card{padding:10px}.clue-card{display:block}.clue-list{margin-bottom:16px}.grid{--cell:28px}.sq input{font-size:16px}.board-box{min-height:180px}.appearance{font-size:13px}button{font-size:14px}.current-clue{min-height:62px}}
+</style></head><body>
+<header class="top"><div class="wrap top-inner"><a class="brand" href="../../index.html" id="studioLink">ThermoFluids Studio</a><label class="appearance" for="themePicker">Appearance <select id="themePicker"><option value="laboratory">Accessible Laboratory</option><option value="engineering">Accessible Engineering</option><option value="classroom">High-Contrast Classroom</option><option value="monochrome">Monochrome</option></select></label></div></header>
+<main class="wrap"><div class="heading"><p class="eyebrow">ME F217 · Applied Thermodynamics · Concept practice</p><h1>Crossword 1</h1><p class="muted">12 clues drawn from your thermodynamics question bank. Select a clue and type its answer. Hyphen cells are filled automatically.</p></div>
+<div class="toolbar"><div class="actions"><button class="primary" id="check">Check crossword</button><button id="new">New crossword</button><button id="clear">Clear answers</button><button id="help">How to play</button></div><div class="progress"><span id="filled">Preparing grid…</span><progress id="completion" value="0" max="1" aria-label="Letters entered"></progress></div></div>
+<section id="result" class="card result" role="status" hidden></section>
+<div class="workspace">
+<section class="card board-card" aria-label="Crossword grid"><div class="current-clue" id="currentClue" aria-live="polite"><strong>Choose a clue</strong></div><div class="board-box" id="boardBox" tabindex="0" aria-label="Scrollable crossword grid"><div id="grid" class="grid" aria-label="Crossword cells"></div></div><div class="legend"><span><i class="sample sel"></i>Selected</span><span><i class="sample ok"></i>Correct after checking</span><span><i class="sample bad"></i>Incorrect after checking</span></div></section>
+<aside class="card clue-card" aria-label="Crossword clues"><section><h2>Across</h2><ol class="clue-list" id="across"></ol></section><section><h2>Down</h2><ol class="clue-list" id="down"></ol></section></aside>
+</div><footer>Formative practice · Original H5P question bank. No results are sent to Moodle. Works offline; no external libraries.</footer>
+</main>
+<dialog id="helpDialog"><h2>How to play</h2><ul><li>Select an Across or Down clue to focus its first empty letter.</li><li>Type letters; the cursor advances along the chosen clue. Hyphens are pre-filled.</li><li>Arrow keys move between cells, and Backspace clears a letter or moves backward.</li><li>Click an intersection again to switch direction.</li><li>Check crossword reports correct letters and completed words. Try again as needed, or generate a new 12-clue round.</li></ul><form method="dialog"><button class="primary">Close</button></form></dialog>
+<dialog id="confirmDialog"><h2 id="confirmTitle">Start over?</h2><p id="confirmText"></p><form method="dialog"><button value="cancel">Cancel</button><button class="primary" value="confirm">Continue</button></form></dialog>
+<script type="application/json" id="bank">[
+  {
+    "id": 1,
+    "answer": "THERMODYNAMICS",
+    "clue": "Branch of science concerned with energy, its transformations, and its relation to matter."
+  },
+  {
+    "id": 2,
+    "answer": "SYSTEM",
+    "clue": "Region in space or quantity of matter selected for thermodynamic analysis."
+  },
+  {
+    "id": 3,
+    "answer": "BOUNDARY",
+    "clue": "The surface that separates a thermodynamic system from its surroundings."
+  },
+  {
+    "id": 4,
+    "answer": "CLOSED-SYSTEM",
+    "clue": "A system in which mass remains constant, although energy may cross its boundary."
+  },
+  {
+    "id": 5,
+    "answer": "OPEN-SYSTEM",
+    "clue": "A system that can exchange both mass and energy with its surroundings."
+  },
+  {
+    "id": 6,
+    "answer": "ISOLATED-SYSTEM",
+    "clue": "A system that exchanges neither mass nor energy with its surroundings."
+  },
+  {
+    "id": 7,
+    "answer": "INTENSIVE",
+    "clue": "A property that does not depend on the amount of matter in a system."
+  },
+  {
+    "id": 8,
+    "answer": "EXTENSIVE",
+    "clue": "A property that depends on the size or amount of matter in a system."
+  },
+  {
+    "id": 9,
+    "answer": "STATE",
+    "clue": "The specific condition of a thermodynamic system described by its properties."
+  },
+  {
+    "id": 10,
+    "answer": "PATH",
+    "clue": "Sequence of intermediate states followed by a system while moving from one state to another."
+  },
+  {
+    "id": 11,
+    "answer": "CYCLE",
+    "clue": "A series of processes after which a system returns to its original state."
+  },
+  {
+    "id": 12,
+    "answer": "QUASI-EQUILIBRIUM",
+    "clue": "Process in which the system passes through states that are infinitesimally close to equilibrium states."
+  },
+  {
+    "id": 13,
+    "answer": "ISOTHERMAL",
+    "clue": "Process during which temperature remains constant."
+  },
+  {
+    "id": 14,
+    "answer": "ADIABATIC",
+    "clue": "Process during which no heat is transferred."
+  },
+  {
+    "id": 15,
+    "answer": "ISOBARIC",
+    "clue": "Process during which pressure remains constant."
+  },
+  {
+    "id": 16,
+    "answer": "ISOCHORIC",
+    "clue": "Process during which volume remains constant."
+  },
+  {
+    "id": 17,
+    "answer": "PASCAL",
+    "clue": "SI unit of pressure equal to one newton per square metre."
+  },
+  {
+    "id": 18,
+    "answer": "BAROMETER",
+    "clue": "Instrument used to measure atmospheric pressure using a liquid column."
+  },
+  {
+    "id": 19,
+    "answer": "GAUGE-PRESSURE",
+    "clue": "Pressure measured relative to atmospheric pressure."
+  },
+  {
+    "id": 20,
+    "answer": "KELVIN",
+    "clue": "Temperature scale whose zero corresponds to absolute zero."
+  },
+  {
+    "id": 21,
+    "answer": "KINETIC-ENERGY",
+    "clue": "Energy possessed by a system because of its motion."
+  },
+  {
+    "id": 22,
+    "answer": "INTERNAL-ENERGY",
+    "clue": "Energy associated with the microscopic molecular structure and activity within a system."
+  },
+  {
+    "id": 23,
+    "answer": "RADIATION",
+    "clue": "Heat-transfer mode that can occur without a material medium."
+  },
+  {
+    "id": 24,
+    "answer": "WORK",
+    "clue": "Thermodynamic energy interaction associated with a force acting through a displacement."
+  },
+  {
+    "id": 25,
+    "answer": "COMPRESSIBILITY-FACTOR",
+    "clue": "Factor used to quantify the deviation of a real gas from ideal-gas behaviour."
+  }
+]</script>
+<script>/* Pure crossword placement engine: original question/answer text is not altered. */
+function shuffled(a,rng=Math.random){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function key(r,c){return r+','+c}
+function generateCrossword(bank,n=12,rng=Math.random){
+ const selected=shuffled(bank,rng).slice(0,n);
+ const get=(board,r,c)=>board.get(key(r,c));
+ function bounds(b){const cells=[...b.values()];return {r0:Math.min(...cells.map(c=>c.r)),r1:Math.max(...cells.map(c=>c.r)),c0:Math.min(...cells.map(c=>c.c)),c1:Math.max(...cells.map(c=>c.c))}}
+ function fit(b,word,r,c,dir){
+  const dr=dir==='down'?1:0,dc=1-dr,s=word.answer;let crosses=0;
+  if(get(b,r-dr,c-dc)||get(b,r+dr*s.length,c+dc*s.length))return null;
+  for(let i=0;i<s.length;i++){const rr=r+dr*i,cc=c+dc*i,cell=get(b,rr,cc);
+   if(cell){if(s[i]==='-'||cell.ch!==s[i]||cell.dirs.includes(dir))return null;crosses++}
+   else if(get(b,rr-dc,cc-dr)||get(b,rr+dc,cc+dr))return null;
+  }
+  if(!crosses)return null;
+  const box=bounds(b),endR=r+dr*(s.length-1),endC=c+dc*(s.length-1);
+  const h=Math.max(box.r1,endR)-Math.min(box.r0,r)+1,w=Math.max(box.c1,endC)-Math.min(box.c0,c)+1;
+  return {r,c,dir,crosses,score:crosses*50-(h*w)*0.11-Math.abs(h-w)*1.8+rng()*4};
+ }
+ function add(b,entries,w,r,c,dir){
+  const dr=dir==='down'?1:0,dc=1-dr,id=w.id;
+  for(let i=0;i<w.answer.length;i++){const rr=r+dr*i,cc=c+dc*i,k=key(rr,cc);let v=b.get(k);if(!v){v={r:rr,c:cc,ch:w.answer[i],dirs:[],words:[]};b.set(k,v)}v.dirs.push(dir);v.words.push(id)}
+  entries.push({...w,r,c,dir})
+ }
+ let best=null;
+ // Keep the randomly selected set. Vary seed word/order/placement until all 12 fit.
+ for(let attempt=0;attempt<80;attempt++){
+  const board=new Map,entries=[],remaining=shuffled(selected,rng);
+  if(attempt%3===0)remaining.sort((a,b)=>b.answer.length-a.answer.length);
+  const start=remaining.shift();add(board,entries,start,0,0,attempt%2?'down':'across');
+  while(remaining.length){
+   const candidates=[];
+   for(const w of remaining){const positions=[];const seen=new Set;
+    for(const cell of board.values()){if(cell.ch==='-')continue;for(let i=0;i<w.answer.length;i++){
+     if(w.answer[i]!==cell.ch)continue;
+     for(const dir of ['across','down']){if(cell.dirs.includes(dir))continue;
+      const r=cell.r-(dir==='down'?i:0),c=cell.c-(dir==='across'?i:0),k=key(r,c)+dir;
+      if(seen.has(k))continue;seen.add(k);const f=fit(board,w,r,c,dir);if(f)positions.push(f)}
+    }}
+    if(positions.length){positions.sort((a,b)=>b.score-a.score);candidates.push({w,positions,rank:positions[0].score+Math.min(w.answer.length,18)*0.4-(positions.length===1?0:3)})}
+   }
+   if(!candidates.length)break;
+   candidates.sort((a,b)=>b.rank-a.rank);const pick=candidates[Math.floor(rng()*Math.min(attempt%4===0?1:3,candidates.length))];
+   const p=pick.positions[Math.floor(rng()*Math.min(attempt%5===0?1:3,pick.positions.length))];add(board,entries,pick.w,p.r,p.c,p.dir);remaining.splice(remaining.indexOf(pick.w),1)
+  }
+  if(entries.length>=(best?.entries.length||0)){const b=bounds(board),area=(b.r1-b.r0+1)*(b.c1-b.c0+1);
+    if(!best||entries.length>best.entries.length||area<best.area)best={board,entries,b,area};
+  }
+  // Fully placed: keep the best compact result from several attempts.
+  if(best.entries.length===n&&attempt>=3)break;
+ }
+ if(!best||best.entries.length!==n)throw Error('Unable to arrange this selection. Please generate another crossword.');
+ const {board,entries,b}=best;
+ const cells=[...board.values()].map(v=>({...v,r:v.r-b.r0,c:v.c-b.c0}));
+ const out=entries.map(w=>({...w,r:w.r-b.r0,c:w.c-b.c0}));
+ const starts=[...new Set(out.map(w=>key(w.r,w.c)))].map(x=>x.split(',').map(Number)).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+ const nums=new Map(starts.map((x,i)=>[key(...x),i+1]));
+ out.forEach(w=>w.num=nums.get(key(w.r,w.c)));cells.forEach(c=>c.num=nums.get(key(c.r,c.c))||0);
+ return {rows:b.r1-b.r0+1,cols:b.c1-b.c0+1,cells,words:out.sort((a,b)=>a.num-b.num||a.dir.localeCompare(b.dir))};
+}
+if(typeof module!=='undefined')module.exports={generateCrossword,key};
+</script>
+<script>
+(function(){
+const $=id=>document.getElementById(id),bank=JSON.parse($('bank').textContent),picker=$('themePicker'),valid=['laboratory','engineering','classroom','monochrome'];
+try{const t=localStorage.getItem('heat-transfer-games-theme-v1');if(valid.includes(t))picker.value=t}catch{}
+document.documentElement.dataset.theme=picker.value;picker.onchange=()=>{document.documentElement.dataset.theme=picker.value;try{localStorage.setItem('heat-transfer-games-theme-v1',picker.value)}catch{}};
+// This local prototype also works when opened as a standalone file.
+if(location.protocol==='file:'){$('studioLink').removeAttribute('href');$('studioLink').style.cursor='default'}
+let puzzle=null,cells=new Map,words=new Map,squares=new Map,inputs=new Map,clueButtons=new Map,values=new Map,activeWord=null,activeKey=null,checked=false,pending=null;
+const mk=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e};
+const wordKeys=w=>Array.from({length:w.answer.length},(_,i)=>key(w.r+(w.dir==='down'?i:0),w.c+(w.dir==='across'?i:0)));
+const numberName=w=>w.num+' '+w.dir;
+function hasAnswers(){return [...values.values()].some(Boolean)}
+function counts(){let filled=0,correct=0,total=0;for(const c of puzzle.cells){if(c.ch==='-')continue;total++;const v=values.get(key(c.r,c.c))||'';if(v)filled++;if(v===c.ch)correct++}const fullWords=puzzle.words.filter(w=>wordKeys(w).every(k=>cells.get(k).ch==='-'||values.get(k)===cells.get(k).ch)).length;return {filled,correct,total,fullWords}}
+function progress(){const x=counts();$('filled').textContent=x.filled+' of '+x.total+' letters entered';$('completion').max=x.total;$('completion').value=x.filled}
+function clearFeedback(){if(!checked)return;checked=false;$('result').hidden=true;for(const s of squares.values())s.classList.remove('correct','incorrect','unanswered');for(const i of inputs.values())i.removeAttribute('aria-invalid');for(const w of puzzle.words)clueButtons.get(w.id).mark.textContent=''}
+function updateActive(){
+ const w=words.get(activeWord),ks=w?new Set(wordKeys(w)):new Set;
+ for(const [k,s] of squares){s.classList.toggle('word-selected',ks.has(k));s.classList.toggle('cell-selected',k===activeKey)}
+ for(const [k,i] of inputs)i.tabIndex=k===activeKey?0:-1;
+ for(const [id,b] of clueButtons)b.button.setAttribute('aria-pressed',String(id===activeWord));
+ if(w){$('currentClue').replaceChildren(mk('strong',numberName(w)+' · '+w.answer.length+' cells'),mk('p',w.clue))}else $('currentClue').replaceChildren(mk('strong','Choose a clue'));
+}
+function choose(k,id,focus=true){
+ const c=cells.get(k);if(!c||c.ch==='-')return;
+ activeKey=k;activeWord=c.words.includes(id)?id:c.words.includes(activeWord)?activeWord:c.words[0];updateActive();
+ if(focus){const i=inputs.get(k);i.focus({preventScroll:true});i.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});i.select()}
+}
+function chooseWord(w){const keys=wordKeys(w).filter(k=>inputs.has(k));const k=keys.find(k=>!values.get(k))||keys[0];choose(k,w.id)}
+function step(k,d){const w=words.get(activeWord);if(!w)return;const ks=wordKeys(w),at=ks.indexOf(k);for(let i=at+d;i>=0&&i<ks.length;i+=d)if(inputs.has(ks[i])){choose(ks[i],w.id);return}}
+function setValue(k,v){clearFeedback();values.set(k,v);inputs.get(k).value=v;progress()}
+function onInput(k,e){const v=e.target.value.toUpperCase().replace(/[^A-Z]/g,'').slice(-1);setValue(k,v);if(v)step(k,1)}
+function keyDown(k,e){
+ if(e.key==='Backspace'){e.preventDefault();if(values.get(k))setValue(k,'');else{step(k,-1);if(activeKey!==k)setValue(activeKey,'')}return;}
+ if(e.key==='Delete'){e.preventDefault();setValue(k,'');return;}
+ const dirs={ArrowUp:[-1,0,'down'],ArrowDown:[1,0,'down'],ArrowLeft:[0,-1,'across'],ArrowRight:[0,1,'across']};
+ if(dirs[e.key]){e.preventDefault();const [dr,dc,dir]=dirs[e.key],cell=cells.get(k);let r=cell.r+dr,c=cell.c+dc,next=cells.get(key(r,c));while(next&&next.ch==='-'){r+=dr;c+=dc;next=cells.get(key(r,c))}if(next){const id=next.words.find(x=>words.get(x).dir===dir);choose(key(r,c),id)}return}
+ if(e.key==='Enter'){e.preventDefault();const cell=cells.get(k),alternate=cell.words.find(id=>id!==activeWord);if(alternate)choose(k,alternate);else step(k,1)}
+}
+function render(){
+ cells=new Map(puzzle.cells.map(c=>[key(c.r,c.c),c]));words=new Map(puzzle.words.map(w=>[w.id,w]));squares=new Map;inputs=new Map;values=new Map;clueButtons=new Map;checked=false;activeWord=null;activeKey=null;$('result').hidden=true;
+ const g=$('grid');g.replaceChildren();g.style.setProperty('--rows',puzzle.rows);g.style.setProperty('--cols',puzzle.cols);
+ for(const c of puzzle.cells){const k=key(c.r,c.c),sq=mk('div',undefined,'sq'+(c.ch==='-'?' fixed':''));sq.style.gridRow=c.r+1;sq.style.gridColumn=c.c+1;if(c.num)sq.append(mk('span',c.num,'num'));
+  if(c.ch==='-'){const span=mk('span','-');span.setAttribute('aria-label','Hyphen');sq.append(span)}
+  else{const i=mk('input');i.type='text';i.inputMode='text';i.autocomplete='off';i.autocapitalize='characters';i.spellcheck=false;i.maxLength=1;i.tabIndex=-1;i.setAttribute('aria-label','Row '+(c.r+1)+', column '+(c.c+1)+'; '+c.words.map(id=>numberName(words.get(id))).join(' and '));i.addEventListener('focus',()=>{if(activeKey!==k)choose(k,null,false);i.select()});i.addEventListener('pointerdown',()=>{if(activeKey===k&&c.words.length===2){choose(k,c.words.find(id=>id!==activeWord),false)}else choose(k,null,false)});i.addEventListener('input',e=>onInput(k,e));i.addEventListener('keydown',e=>keyDown(k,e));i.addEventListener('paste',e=>{e.preventDefault();let a=(e.clipboardData?.getData('text')||'').toUpperCase().replace(/[^A-Z]/g,'');let w=words.get(activeWord),ks=wordKeys(w).filter(k=>inputs.has(k)),idx=ks.indexOf(k);for(let n=0;n<a.length&&idx+n<ks.length;n++){setValue(ks[idx+n],a[n])}choose(ks[Math.min(idx+a.length,ks.length-1)],w.id)});inputs.set(k,i);sq.append(i)}
+  squares.set(k,sq);g.append(sq)}
+ for(const dir of ['across','down']){const ul=$(dir);ul.replaceChildren();for(const w of puzzle.words.filter(x=>x.dir===dir)){const li=mk('li'),b=mk('button',undefined,'clue-btn'),number=mk('span',w.num,'clue-num'),txt=mk('span',w.clue,'clue-text'),mark=mk('span','','clue-mark');b.append(number,txt,mark);b.type='button';b.setAttribute('aria-pressed','false');b.onclick=()=>chooseWord(w);li.append(b);ul.append(li);clueButtons.set(w.id,{button:b,mark})}}
+ const w=puzzle.words.find(x=>x.dir==='across')||puzzle.words[0];choose(wordKeys(w).find(k=>inputs.has(k)),w.id,false);progress();
+}
+function newRound(){try{puzzle=generateCrossword(bank,12);render()}catch(e){$('result').hidden=false;$('result').textContent='Could not create a full crossword. Try New crossword again. '+e.message}}
+function confirmAction(action,title,text){if(!hasAnswers()){action();return}pending=action;$('confirmDialog').returnValue='cancel';$('confirmTitle').textContent=title;$('confirmText').textContent=text;$('confirmDialog').showModal()}
+$('confirmDialog').addEventListener('close',()=>{if($('confirmDialog').returnValue==='confirm'&&pending)pending();pending=null});
+$('new').onclick=()=>confirmAction(newRound,'Generate a new crossword?','Your current answers will be lost and a new 12-clue set will be selected.');
+$('clear').onclick=()=>confirmAction(()=>{values.clear();for(const i of inputs.values())i.value='';clearFeedback();progress();},'Clear this crossword?','Keep the same clues and grid, but remove all typed answers.');
+$('help').onclick=()=>$('helpDialog').showModal();
+$('check').onclick=()=>{if(!puzzle)return;checked=true;for(const [k,sq] of squares){const c=cells.get(k);if(c.ch==='-')continue;const v=values.get(k)||'';sq.classList.remove('correct','incorrect','unanswered');sq.classList.add(!v?'unanswered':v===c.ch?'correct':'incorrect');inputs.get(k).setAttribute('aria-invalid',String(!!v&&v!==c.ch))}
+ for(const w of puzzle.words){const ks=wordKeys(w).filter(k=>inputs.has(k)),all=ks.every(k=>values.get(k)===cells.get(k).ch),some=ks.some(k=>values.get(k));clueButtons.get(w.id).mark.textContent=all?'Correct':some?'Review':'Blank'}
+ const x=counts(),r=$('result');r.replaceChildren(mk('strong',x.correct+' / '+x.total+' letters correct'),mk('p',x.fullWords+' / 12 words correct · '+(x.total-x.filled)+' blank letters'),mk('p',x.correct===x.total?'Excellent — all answers correct.':'Review the dashed cells and the unanswered clues, then check again.','muted'));r.hidden=false;};
+newRound();
+})();
+</script></body></html>
