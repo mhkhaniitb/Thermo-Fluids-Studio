@@ -1,6 +1,13 @@
 # ThermoFluids Learning Studio — V0.3
 Static GitHub Pages learning platform: interactive lecture notes, concept games and virtual laboratories. No build step, account or local Python is required for students. Live Python lessons download a pinned Pyodide runtime and any required packages on first run; they need internet access.
 
+## Live Learning Studio
+
+[Launch ThermoFluids Learning Studio](https://mhkhaniitb.github.io/Thermo-Fluids-Studio/)
+
+Explore interactive lecture notes, engineering games,
+virtual laboratories and browser-based Python investigations.
+
 ## Fresh repository setup
 1. Create a public repository (suggested name Thermo-Fluids-Studio) and initialize with a README. Do not add a license until you decide reuse rights.
 2. Extract the complete starter ZIP on your computer. In the new repository, select Add file → Upload files. Upload the extracted contents, not the ZIP and not its enclosing directory. Preserve the folder tree. Replace the initial README with this one. Include .nojekyll at the repository root if the uploader omits it.
